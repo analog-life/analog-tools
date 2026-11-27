@@ -7,7 +7,7 @@
 |---|---|---|---|
 | `wavedrom/` | <https://github.com/wavedrom/wavedrom> | `trunk` | 3.8.0（`5f44f7d`） |
 | `schematic-editor/` | <https://github.com/KingsAnalog/GmKing-schematic-editor> | `main` | `1.0.1-beta`（`0d2d429`，发布分支与标签；是否合入 `main` 见[交接手册](../docs/schematic-editor/handoff.md)） |
-| `s-parameter-viewer/` | 本地新项目（尚未初始化 Git 或设置远端） | — | 初始目录骨架 |
+| `s-parameter-viewer/` | 本地独立 Git 仓库（尚未设置远端） | `main` | 0.1.0 本地解析版（开发中，`247e2c9`） |
 
 ## 已完成的初始化
 
