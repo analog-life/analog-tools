@@ -163,8 +163,8 @@
 
     <section class="manual-section" id="agent">
       <h2>本机 AI 协作</h2>
-      <p>从 <a href="https://github.com/analog-life/GmKing-schematic-editor/tree/1.0.1-beta" target="_blank" rel="noopener">1.0.1-beta 源码</a>目录运行 <code>npm run agent:connector</code>。在编辑器打开 <strong>AI → 交给 AI 修改 → 复制文本</strong>，把提示词交给可调用本机连接器的 Agent。若浏览器询问本地网络权限，允许当前页面访问本机连接器。配对码两分钟内可使用一次，连接后会话最长两小时。</p>
-      <p>AI 弹窗的状态区上方有分割线，“当前状态：”后的文案会随人工编辑、等待配对、已连接、暂停和离线状态更新。Agent 通过本机连接器读取结构化图纸和修订号。一次提交对应一次可撤销事务。手工修改后，基于旧修订号的写入会被拒绝，Agent 需要重新读取。绿色提示表示已连接，琥珀色提示表示暂停或离线。使用暂停、取消连接或收回编辑权管理会话。网站服务器不接收图纸。</p>
+      <p>在编辑器打开 <strong>AI → 交给 AI 修改 → 复制文本</strong>，把提示词交给具有终端和进程权限的本机 Agent。连接器未运行时，提示词会引导 Agent 从当前站点下载带版本号的连接器，核对公布的 SHA-256，再用 Node.js 22.13 或更高版本直接启动；无需下载源码、执行 <code>npm install</code> 或构建。远程或隔离环境中的 Agent 无法在你的电脑上启动连接器，此时需自行从 <a href="https://github.com/analog-life/GmKing-schematic-editor/tree/1.0.1-beta" target="_blank" rel="noopener">1.0.1-beta 源码</a>目录运行 <code>npm run agent:connector</code>。若浏览器询问本地网络权限，允许当前页面访问本机连接器。配对码两分钟内可使用一次，连接后会话最长两小时。</p>
+      <p>AI 弹窗的状态区上方有分割线，“当前状态：”后的文案会随人工编辑、等待配对、已连接、暂停和离线状态更新。Agent 通过本机连接器读取结构化图纸和修订号。一次提交对应一次可撤销事务。手工修改后，基于旧修订号的写入会被拒绝，Agent 需要重新读取。绿色提示表示已连接，琥珀色提示表示暂停或离线。使用暂停、取消连接或收回编辑权管理会话。图纸仅经本机连接器在页面和 Agent 之间传递，不会上传到网站服务器。</p>
     </section>
   </article>
 
@@ -280,8 +280,8 @@
 
     <section class="manual-section" id="en-agent">
       <h2>Local AI collaboration</h2>
-      <p>Run <code>npm run agent:connector</code> in the <a href="https://github.com/analog-life/GmKing-schematic-editor/tree/1.0.1-beta" target="_blank" rel="noopener">1.0.1-beta source</a> directory. Choose <strong>AI → Hand off to AI → Copy text</strong> and give the prompt to an agent that can use the local connector. Permit local network access if your browser requests it. A pairing code works once within two minutes. A paired session lasts up to two hours.</p>
-      <p>A divider separates the AI dialog's status area. The text after <strong>Current status:</strong> follows manual editing, pairing, connection, suspension, and offline states. The local connector provides a structured snapshot and a revision number. Each accepted transaction creates an Undo entry. Manual edits advance the revision and stale AI submissions are rejected. The green indicator shows a connection and amber shows suspension or an offline connector. Use Suspend, Disconnect or Reclaim editing to control the session. The website server receives no schematic data.</p>
+      <p>Choose <strong>AI → Hand off to AI → Copy text</strong> and give the prompt to a local Agent with terminal and process permissions. If the connector is not running, the prompt directs the Agent to download the versioned connector from this site, verify its published SHA-256, and start it directly with Node.js 22.13 or newer. No source checkout, <code>npm install</code>, or build is needed. A remote or isolated Agent cannot start a connector on your computer; in that case, run <code>npm run agent:connector</code> in the <a href="https://github.com/analog-life/GmKing-schematic-editor/tree/1.0.1-beta" target="_blank" rel="noopener">1.0.1-beta source</a> directory yourself. Permit local network access if your browser requests it. A pairing code works once within two minutes. A paired session lasts up to two hours.</p>
+      <p>A divider separates the AI dialog's status area. The text after <strong>Current status:</strong> follows manual editing, pairing, connection, suspension, and offline states. The local connector provides a structured snapshot and a revision number. Each accepted transaction creates an Undo entry. Manual edits advance the revision and stale AI submissions are rejected. The green indicator shows a connection and amber shows suspension or an offline connector. Use Suspend, Disconnect or Reclaim editing to control the session. Schematic data passes only between the page and Agent through the local connector and is not uploaded to the website server.</p>
     </section>
   </article>
 </main>

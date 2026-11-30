@@ -12,6 +12,12 @@
 
   var TOOLS = [
     {
+      slug: "s-parameter-viewer",
+      icon: "i-sparameter",
+      name: "S 参数文件阅读器",
+      desc: "本地打开 Touchstone .sNp 文件，分析多端口与混合模曲线，支持缩放、标尺、标点和 SVG 导出。"
+    },
+    {
       slug: "schematic",
       icon: "i-schematic",
       name: "Schematic Editor",
@@ -22,18 +28,6 @@
       icon: "i-wave",
       name: "WaveDrom 时序图绘制",
       desc: "编写 WaveJSON，实时渲染数字电路时序图，支持导出 SVG / PNG，中英双语。"
-    },
-    {
-      slug: "rc-cutoff",
-      icon: "i-wave",
-      name: "RC 截止频率计算器",
-      desc: "由电阻与电容值计算一阶 RC 滤波器的 −3 dB 截止频率。"
-    },
-    {
-      slug: "divider",
-      icon: "i-divider",
-      name: "电阻分压计算器",
-      desc: "输入电压与两枚电阻，求分压输出与回路电流。"
     }
   ];
 

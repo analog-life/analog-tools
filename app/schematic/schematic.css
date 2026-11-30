@@ -41,16 +41,8 @@ body.schematic-page {
   --schematic-ui-selected: color-mix(in oklch, var(--accent) 22%, var(--bg-elev));
 }
 
-.schematic-page .schematic-shell > :is(.schematic-palette, .schematic-workspace, .right-dock) {
-  border-color: var(--border);
-  background: var(--bg-elev);
-}
-
-.schematic-page .schematic-workspace :is(.schematic-toolbar, .schematic-document-tabs) {
-  background: var(--bg-elev);
-  border-color: var(--border);
-}
-
+.schematic-page .schematic-shell > :is(.schematic-palette, .schematic-workspace, .right-dock),
+.schematic-page .schematic-workspace :is(.schematic-toolbar, .schematic-document-tabs),
 .schematic-page .schematic-shell :is(.property-editor, .schematic-statusbar, .schematic-instance-browser-dialog) {
   background: var(--bg-elev);
   border-color: var(--border);

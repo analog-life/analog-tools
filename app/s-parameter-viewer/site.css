@@ -1,0 +1,124 @@
+/* Analog Tools 宿主主题：保留阅读器布局，仅映射网站的设计令牌。 */
+/* 与构建产物的深色选择器保持同等优先级，确保宿主变量后加载生效。 */
+:root[data-theme-manager="external"] {
+  --primitive-copper: oklch(0.58 0.13 55);
+  --surface-app: var(--bg);
+  --surface-chrome: color-mix(in oklch, var(--bg) 84%, var(--bg-elev));
+  --surface-raised: var(--bg-elev);
+  --surface-hover: color-mix(in oklch, var(--bg-elev) 92%, var(--accent));
+  --surface-active: var(--accent-soft);
+  --text-primary: var(--text);
+  --text-secondary: var(--text-2);
+  --border-subtle: var(--border);
+  --border-strong: color-mix(in oklch, var(--border) 65%, var(--text-2));
+  --focus: var(--accent-strong);
+  --chart-bg: var(--bg-elev);
+  --chart-grid: color-mix(in oklch, var(--border) 82%, transparent);
+  --chart-axis: color-mix(in oklch, var(--text-2) 52%, var(--bg-elev));
+  --shadow-menu: var(--shadow-hover);
+}
+
+:root[data-effective-theme="dark"] {
+  --primitive-copper: oklch(0.74 0.12 62);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-effective-theme="light"]) {
+    --primitive-copper: oklch(0.74 0.12 62);
+  }
+}
+
+body.sp-site-page {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+body.sp-site-page #app {
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+body.sp-site-page .application-frame {
+  height: 100%;
+  min-height: 0;
+}
+
+/* 共享主题样式与阅读器样式叠加时，明确保留一个可见图标。 */
+:root[data-effective-theme="dark"] .sp-site-page .theme-toggle .icon-sun,
+:root:not([data-effective-theme="dark"]) .sp-site-page .theme-toggle .icon-moon {
+  display: block;
+}
+
+:root[data-effective-theme="dark"] .sp-site-page .theme-toggle .icon-moon,
+:root:not([data-effective-theme="dark"]) .sp-site-page .theme-toggle .icon-sun {
+  display: none;
+}
+
+.local-badge.host-back {
+  min-height: 40px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.local-badge.host-back:hover {
+  color: var(--accent);
+}
+
+.host-back > span {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.host-back > .host-back-label {
+  font-size: 12px;
+}
+
+.sp-site-footer .footer-credit {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.sp-site-page .toast {
+  bottom: 96px;
+}
+
+@media (max-width: 760px) {
+  .local-badge.host-back {
+    display: flex;
+    min-height: 44px;
+    padding: 0 8px;
+  }
+
+  .sp-site-footer {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .sp-site-footer .footer-credit {
+    display: none;
+  }
+
+  .sp-site-footer .footer-meta {
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 420px) {
+  .local-badge.host-back {
+    gap: 4px;
+    padding: 0 6px;
+  }
+
+  .host-back > .host-back-label {
+    font-size: 11px;
+  }
+}

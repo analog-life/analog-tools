@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>S 参数文件阅读器使用说明 · Analog Tools</title>
+<meta name="description" content="S 参数文件阅读器 1.0.1 使用说明，涵盖 Touchstone 文件、子图与曲线、坐标操作、标尺与标点、混合模及导出。">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("at-theme");
+    if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+  } catch (e) { /* 忽略存储异常，跟随系统主题。 */ }
+})();
+</script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body class="manual-page">
+
+<header class="site-header app-header">
+  <div class="wrap header-inner">
+    <a class="back" href="./">← 返回工具</a>
+    <div class="tool-controls">
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="切换深色模式">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 2.5 v2.5 M12 19 v2.5 M2.5 12 h2.5 M19 12 h2.5 M4.9 4.9 l1.8 1.8 M17.3 17.3 l1.8 1.8 M19.1 4.9 l-1.8 1.8 M6.7 17.3 l-1.8 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M20 14.5 A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="manual-wrap wrap">
+  <article>
+    <header class="manual-hero">
+      <h1>S 参数文件阅读器使用说明</h1>
+      <p>适用于 1.0.1。先打开一个 Touchstone 文件，再按需组合子图、曲线、坐标范围和测量标记。</p>
+    </header>
+    <nav class="manual-toc" aria-label="目录">
+      <a href="#quick-start">快速上手</a>
+      <a href="#files">文件支持</a>
+      <a href="#plots">子图与曲线</a>
+      <a href="#views">显示与坐标</a>
+      <a href="#measurements">标尺与标点</a>
+      <a href="#mixed-mode">混合模分析</a>
+      <a href="#shortcuts">快捷键</a>
+      <a href="#export">导出与隐私</a>
+    </nav>
+
+    <section class="manual-section" id="quick-start">
+      <h2>快速上手</h2>
+      <ol>
+        <li>首次打开会显示明确标注的两端口示例网络。点击工具栏的<strong>打开</strong>按钮，或按 <kbd>Ctrl+O</kbd>，选择本地 <code>.sNp</code> 文件。</li>
+        <li>文件读取成功后，标题下方会显示文件名、端口数和参考阻抗。解析失败时会给出错误原因，并保留当前图表。</li>
+        <li>用布局按钮切换单图、左右分栏、上下分栏或四宫格；单击某个子图将其选中，再设置该子图的显示形式。</li>
+        <li>鼠标左键拖拽空白区域平移，右键拖拽框选缩放，按 <kbd>F</kbd> 恢复未锁定轴的自适应范围。</li>
+        <li>按 <kbd>V</kbd> 添加纵向标尺；将鼠标靠近曲线并按 <kbd>M</kbd> 添加标点。测量值会随频率位置更新。</li>
+      </ol>
+    </section>
+
+    <section class="manual-section" id="files">
+      <h2>Touchstone 文件支持</h2>
+      <ul>
+        <li>支持 <code>.s1p</code> 至 <code>.s16p</code> 数字扩展名，最多 16 个端口；也接受 <code>.snp</code> 和 <code>.ts</code> 扩展名。</li>
+        <li>支持 Touchstone 1.x 的 Hz、kHz、MHz、GHz 频率单位，以及 RI、MA、DB 三种复数表示。</li>
+        <li>两端口文件使用规范规定的 <code>S11、S21、S12、S22</code> 数据顺序；三端口及以上按行主序读取。</li>
+        <li>支持注释、行内注释和默认参考阻抗。选项行必须位于数据之前，各频点必须严格递增。</li>
+        <li>任一下标达到两位数时，界面使用 <code>S(1,11)</code>、<code>S(11,1)</code> 等无歧义标签。</li>
+      </ul>
+      <p>当前不支持 Touchstone 2.0、Y／Z／G／H 参数、噪声数据、分段扫描、矩阵省略或三角格式，以及逐端口不同或复数参考阻抗。</p>
+    </section>
+
+    <section class="manual-section" id="plots">
+      <h2>子图布局与曲线管理</h2>
+      <table>
+        <thead><tr><th scope="col">布局</th><th scope="col">两端口默认曲线</th></tr></thead>
+        <tbody>
+          <tr><td>单图</td><td>S11、S12、S21、S22</td></tr>
+          <tr><td>左右 1 × 2</td><td>左侧 S11、S21；右侧 S12、S22</td></tr>
+          <tr><td>上下 2 × 1</td><td>上侧 S11、S21；下侧 S12、S22</td></tr>
+          <tr><td>四宫格 2 × 2</td><td>依次为 S11、S12、S21、S22</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>点击子图标题栏右侧的 <strong>＋</strong> 添加曲线。对话框支持按参数名称或端口描述搜索，适合多端口文件。</li>
+        <li>每条图例左侧的 <strong>×</strong> 用于删除曲线；点击图例其他区域可临时隐藏或恢复曲线。</li>
+        <li>同一曲线可以添加到多个子图，也允许将某个子图中的曲线全部删除。</li>
+        <li>撤销添加、删除或隐藏操作可按 <kbd>U</kbd>；每个子图最多保留 60 步相关历史。</li>
+      </ul>
+    </section>
+
+    <section class="manual-section" id="views">
+      <h2>显示形式与坐标控制</h2>
+      <ul>
+        <li><strong>XY · dB</strong>：线性频率轴，纵轴为 <code>20log₁₀|S</code>。</li>
+        <li><strong>XY · LogdB</strong>：对数频率轴与 dB 纵轴，工程标签显示为 1、10、100、1k、1M、1G 等。</li>
+        <li><strong>XY · 实部／虚部</strong>：同时显示实部与虚部分量。</li>
+        <li><strong>XY · 幅值／相位</strong>：同时显示线性幅值和相位。</li>
+        <li><strong>史密斯圆</strong>：显示归一化阻抗网格、等反射系数圆及相应读数；<strong>极坐标</strong>显示幅值与相位轨迹。</li>
+      </ul>
+      <p>横轴和纵轴可分别锁定。双击坐标端点，或通过“视图”菜单修改范围；数值支持 <code>u</code>、<code>m</code>、<code>k</code>、<code>M</code>、<code>G</code> 工程前缀，例如 <code>100 k</code>、<code>2 G</code>、<code>-40</code>。</p>
+      <p>平移和框选缩放限制在数据适配范围内，手动输入允许超出该范围。显示量变化时纵轴自动适配；dB 与 LogdB 之间切换、或以同一显示量从史密斯圆／极坐标返回时，保留原范围与锁定状态。</p>
+      <p>史密斯圆和极坐标使用固定单位圆，<code>|Γ| &gt; 1</code> 的部分会被裁剪。相位按值搜索在 <code>±180°</code> 跳变附近可能需要结合相邻频点核对。</p>
+    </section>
+
+    <section class="manual-section" id="measurements">
+      <h2>标尺与标点测量</h2>
+      <ul>
+        <li>按 <kbd>V</kbd> 添加一根纵向标尺，可连续添加多根。标尺显示频率和各可见曲线的读数；工具栏的标尺按钮统一控制显隐。</li>
+        <li>靠近曲线按 <kbd>M</kbd> 创建单点标点。继续按 <kbd>D</kbd> 会创建链式标点，并显示与上一个标点的频率差和量值差。</li>
+        <li>按 <kbd>A</kbd> 创建固定配对起点，再按 <kbd>B</kbd> 创建终点并显示 <strong>B − A</strong> 差值；之后按 A 或 B 可重新放置对应端点。</li>
+        <li>单击标尺或标点只选中，拖动超过 4 px 才移动。选中后滚轮可逐点调整，滚轮向上提高频率。</li>
+        <li>按 <kbd>Q</kbd> 编辑选中的标尺或标点；标点既可输入频率，也可输入目标值并寻找最近的曲线等值点。</li>
+        <li>按 <kbd>Del</kbd> 删除选中的标尺或标点。移出当前坐标范围的测量对象不会绘制，状态栏会提示数量，恢复范围后重新显示。</li>
+      </ul>
+    </section>
+
+    <section class="manual-section" id="mixed-mode">
+      <h2>单端端口、差分对与混合模</h2>
+      <ol>
+        <li>打开“图表 → 端口配对…”，为每个物理端口指定一种用途：保留单端，或与另一个端口组成差分对。</li>
+        <li>单端切换为差分对时保留原端口作为正端，再选择空闲负端；差分对切换为单端时保留正端。每个物理端口必须且只能配置一次。</li>
+        <li>应用后自动切换到混合模视图，生成单端、差模和共模逻辑端口。三端口 balun 和四端口全差分提供默认曲线，其余派生曲线可搜索添加。</li>
+        <li>标题下方显示完整端口映射和参考阻抗：单端为 <code>Z0</code>，差模为 <code>2Z0</code>，共模为 <code>Z0/2</code>。</li>
+      </ol>
+      <p>不同的差分端口配对会产生不同的混合模结果。比较数据前，请确认端口顺序、正负端方向以及原文件的参考阻抗一致。</p>
+    </section>
+
+    <section class="manual-section" id="shortcuts">
+      <h2>常用快捷键</h2>
+      <table>
+        <thead><tr><th scope="col">按键</th><th scope="col">操作</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Ctrl+O</kbd> / <kbd>Ctrl+S</kbd></td><td>打开 Touchstone 文件 / 导出当前子图 SVG</td></tr>
+          <tr><td><kbd>Ctrl+1</kbd> 至 <kbd>Ctrl+4</kbd></td><td>切换单图、左右、上下和四宫格布局</td></tr>
+          <tr><td><kbd>F</kbd> / <kbd>U</kbd></td><td>适应窗口 / 撤销当前子图上一步操作</td></tr>
+          <tr><td><kbd>V</kbd> / <kbd>M</kbd> / <kbd>D</kbd></td><td>添加标尺 / 创建标点 / 创建链式差值标点</td></tr>
+          <tr><td><kbd>A</kbd> / <kbd>B</kbd></td><td>创建或移动固定配对起点 / 终点</td></tr>
+          <tr><td><kbd>Q</kbd> / <kbd>Del</kbd></td><td>编辑 / 删除选中的标尺或标点</td></tr>
+          <tr><td><kbd>G</kbd> / <kbd>L</kbd> / <kbd>T</kbd></td><td>切换网格 / 图例 / 深浅色主题</td></tr>
+        </tbody>
+      </table>
+      <p>完整的快捷键列表也可在工具内通过“帮助 → 键盘快捷键”查看。</p>
+    </section>
+
+    <section class="manual-section" id="export">
+      <h2>导出、主题与隐私</h2>
+      <ul>
+        <li>按 <kbd>Ctrl+S</kbd> 或点击导出按钮，将当前子图保存为独立 SVG。曲线颜色会随当前浅色或深色主题写入文件，网格、标尺和标点保持当前显示状态。</li>
+        <li>“编辑 → 复制当前读数”可复制当前标尺及各曲线交点的文本，便于整理测量记录。</li>
+        <li>主题默认跟随系统，也可手动切换。偏好仅保存在当前浏览器的 <code>localStorage</code> 中，键名为 <code>at-theme</code>。</li>
+        <li>文件解析、混合模计算、绘图和导出全部在浏览器内完成，不会向服务器上传 Touchstone 文件或测量数据。</li>
+      </ul>
+      <p>项目源码：<a href="https://github.com/analog-life/s-parameter-viewer" target="_blank" rel="noopener">github.com/analog-life/s-parameter-viewer</a>。界面图标来自 <a href="https://lucide.dev/" target="_blank" rel="noopener">Lucide</a>（ISC 许可）。</p>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer app-footer">
+  <div class="wrap">
+    <p class="footer-credit">S 参数阅读器 1.0.1 · 纯前端本地分析，文件与主题偏好均不会上传。</p>
+    <p class="footer-meta">
+      <span>© 2026 Analog Life</span>
+      <span class="beian-sep">·</span>
+      <span class="beian">
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">鲁ICP备2022011627号-1</a>
+        <span class="beian-sep">·</span>
+        <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=61010302000906" target="_blank" rel="noopener">陕公网安备61010302000906号</a>
+      </span>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/theme.js" defer></script>
+</body>
+</html>

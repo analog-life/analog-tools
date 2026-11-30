@@ -177,6 +177,7 @@ function fixSvgForDark(container) {
   var editor  = document.getElementById("wd-editor");
   var errorEl = document.getElementById("wd-error");
   var exampleSel = document.getElementById("wd-example");
+  var container = document.getElementById("WaveDrom_Display_0");
   var mq = window.matchMedia("(prefers-color-scheme: dark)");
   var STORAGE_KEY = "at-wavedrom-code";
 
@@ -208,10 +209,6 @@ function fixSvgForDark(container) {
     return mq.matches;
   }
 
-  function bgColor() {
-    return paneColor();
-  }
-
   /* ---------- 错误提示 ---------- */
   function showError(kind, msg) {
     var lang = window.AT_LANG ? window.AT_LANG.current() : "zh";
@@ -228,7 +225,7 @@ function fixSvgForDark(container) {
   function render() {
     var text = editor.value.trim();
     if (!text) {
-      document.getElementById("WaveDrom_Display_0").innerHTML = "";
+      container.innerHTML = "";
       clearError();
       return;
     }
@@ -239,8 +236,8 @@ function fixSvgForDark(container) {
       showError("errJson", e.message);
       return;
     }
-    /* 克隆后注入皮肤，不改动用户输入；浅色模式尊重用户自选的 skin */
-    var themed = JSON.parse(JSON.stringify(src));
+    /* 在本次解析的对象上注入皮肤，浅色模式尊重用户自选的 skin */
+    var themed = src;
     var cfg = Object.assign({}, themed.config);
     if (isDark()) {
       cfg.skin = cfg.skin === "narrow" ? "atnarrow" : "atdark";
@@ -249,7 +246,6 @@ function fixSvgForDark(container) {
     }
     themed.config = cfg;
     try {
-      var container = document.getElementById("WaveDrom_Display_0");
       container.innerHTML = "";
       wavedrom.renderWaveForm(0, themed, "WaveDrom_Display_");
       if (isDark()) fixSvgForDark(container);
@@ -287,7 +283,7 @@ function fixSvgForDark(container) {
 
   /* ---------- 导出 ---------- */
   function currentSvg() {
-    return document.querySelector("#WaveDrom_Display_0 svg");
+    return container.querySelector("svg");
   }
 
   function serializedSvg() {
@@ -309,7 +305,7 @@ function fixSvgForDark(container) {
     rect.setAttribute("y", bbox ? Math.floor(bbox.y) - 8 : 0);
     rect.setAttribute("width", w);
     rect.setAttribute("height", h);
-    rect.setAttribute("fill", bgColor());
+    rect.setAttribute("fill", paneColor());
     clone.insertBefore(rect, clone.firstChild);
     return { xml: new XMLSerializer().serializeToString(clone), w: w, h: h };
   }
@@ -323,16 +319,24 @@ function fixSvgForDark(container) {
     document.body.removeChild(a);
   }
 
-  document.getElementById("wd-export-svg").addEventListener("click", function () {
+  function prepareExport() {
     var s = serializedSvg();
-    if (!s) { showError("errRender", (window.AT_I18N.errNoSvg)[window.AT_LANG.current()]); return; }
+    if (!s) showError("errRender", window.AT_I18N.errNoSvg[window.AT_LANG.current()]);
+    return s;
+  }
+
+  document.getElementById("wd-export-svg").addEventListener("click", function () {
+    var s = prepareExport();
+    if (!s) return;
     var blob = new Blob([s.xml], { type: "image/svg+xml;charset=utf-8" });
-    download(URL.createObjectURL(blob), "wavedrom.svg");
+    var url = URL.createObjectURL(blob);
+    download(url, "wavedrom.svg");
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   });
 
   document.getElementById("wd-export-png").addEventListener("click", function () {
-    var s = serializedSvg();
-    if (!s) { showError("errRender", (window.AT_I18N.errNoSvg)[window.AT_LANG.current()]); return; }
+    var s = prepareExport();
+    if (!s) return;
     var img = new Image();
     img.onload = function () {
       var scale = 2;
@@ -340,7 +344,7 @@ function fixSvgForDark(container) {
       canvas.width = s.w * scale;
       canvas.height = s.h * scale;
       var ctx = canvas.getContext("2d");
-      ctx.fillStyle = bgColor();
+      ctx.fillStyle = paneColor();
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       download(canvas.toDataURL("image/png"), "wavedrom.png");

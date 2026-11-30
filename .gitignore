@@ -6,3 +6,6 @@ Thumbs.db
 /outputs/
 /source/*
 !/source/README.md
+
+# 本地维护文档
+/docs/

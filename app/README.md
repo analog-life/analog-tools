@@ -14,8 +14,7 @@ app/
 │   ├── js/theme.js       ← 主题切换（默认跟随系统，可手动覆盖）
 │   ├── js/tools.js       ← ★ 工具目录数据（添加工具改这里）
 │   └── img/favicon.svg
-├── rc-cutoff/index.html  ← 示例工具：RC 截止频率计算器
-├── divider/index.html    ← 示例工具：电阻分压计算器
+├── s-parameter-viewer/   ← S 参数文件阅读器（含使用手册 manual.html）
 ├── schematic/            ← Schematic Editor 1.0.1-beta（含使用手册 manual.html）
 │   ├── assets/           ← 带内容哈希的构建产物（含独立 JointJS chunk）
 │   ├── vendor/mathjax/   ← 按需加载的本地 MathJax 4.1.3 单文件（Apache-2.0）
@@ -39,8 +38,8 @@ app/
 
 ## 添加一个新工具
 
-1. 新建文件夹，例如 `my-tool/`，在其中写 `index.html`（可参考 `rc-cutoff/` 的结构，
-   通过 `../assets/css/style.css` 复用全站样式与主题）。
+1. 新建文件夹，例如 `my-tool/`，在其中写 `index.html`，并通过
+   `../assets/css/style.css` 复用全站样式与主题。
 2. 打开 `assets/js/tools.js`，在 `TOOLS` 数组中增加一项：
 
    ```js

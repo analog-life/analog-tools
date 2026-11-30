@@ -1,6 +1,6 @@
 /* 中英文切换：默认按浏览器语言，手动选择存入 localStorage（at-lang，仅存本浏览器）
    用法：页面先定义 window.AT_I18N = { key: { zh: "...", en: "..." } }，
-   元素加 data-i18n="key"；大段内容用 data-lang-block="zh|en" 分块。 */
+   要翻译的元素加 data-i18n="key"。 */
 (function () {
   "use strict";
   var KEY = "at-lang";
@@ -26,10 +26,6 @@
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var entry = dict[el.getAttribute("data-i18n")];
       if (entry && entry[lang] != null) el.textContent = entry[lang];
-    });
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
-      var entry = dict[el.getAttribute("data-i18n-placeholder")];
-      if (entry && entry[lang] != null) el.placeholder = entry[lang];
     });
     var btn = document.getElementById("lang-toggle");
     if (btn) {
