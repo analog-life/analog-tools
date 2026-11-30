@@ -1,17 +1,17 @@
 # source —— 开源源码工作区
 
-本目录存放各工具源码。其中 `wavedrom/` 和 `schematic-editor/` 两个子目录是**独立的 Git 仓库**，分别对应网站上两个小工具的上游源码。
+本目录存放各工具源码。`wavedrom/`、`schematic-editor/` 和 `s-parameter-viewer/` 均为独立 Git 仓库。
 根仓库通过 `.gitignore` 忽略各源码目录，只保留本说明文件，避免嵌套仓库被误提交成 submodule。
 
 | 目录 | 上游仓库 | 主分支 | 版本基线 |
 |---|---|---|---|
 | `wavedrom/` | <https://github.com/wavedrom/wavedrom> | `trunk` | 3.8.0（`5f44f7d`） |
 | `schematic-editor/` | <https://github.com/KingsAnalog/GmKing-schematic-editor> | `main` | `1.0.1-beta`（`0d2d429`，发布分支与标签；是否合入 `main` 见[交接手册](../docs/schematic-editor/handoff.md)） |
-| `s-parameter-viewer/` | 本地独立 Git 仓库（尚未设置远端） | `main` | 0.1.0 本地解析版（开发中，`247e2c9`） |
+| `s-parameter-viewer/` | <https://github.com/analog-life/s-parameter-viewer>（`origin`） | `main` | 1.0.1（`5a98cbe`） |
 
 ## 已完成的初始化
 
-两个仓库均已保留完整上游历史，并完成以下配置：
+`wavedrom/` 和 `schematic-editor/` 均已保留完整上游历史，并完成以下配置：
 
 - `upstream`：指向上游原始仓库，用于拉取官方更新。
 - `origin`：指向 `analog-life` 账号下的 fork 地址，作为后续推送目标：
@@ -20,6 +20,8 @@
 - 源码 fork 的默认分支为 `main`。本地可能位于发布分支或功能分支，操作前用 `git status --short --branch` 确认实际分支及跟踪关系。上游更新仍从 `upstream` 获取。
 - 本地提交身份已设置为 `analog-life <51410082+analog-life@users.noreply.github.com>`，可在各仓库内按需修改。
 - `remote.pushDefault` 已设为 `origin`。
+
+`s-parameter-viewer/` 在自己的 GitHub 仓库维护，`main` 跟踪 `origin/main`。
 
 ## 首次推送前：先创建 fork
 
@@ -55,6 +57,13 @@ git -C source/schematic-editor commit -m "说明本次修改"
 
 # 核对当前分支和目标分支后再推送
 git -C source/schematic-editor push -u origin HEAD
+```
+
+```bash
+git -C source/s-parameter-viewer status --short --branch
+git -C source/s-parameter-viewer add -- path/to/changed-file
+git -C source/s-parameter-viewer commit -m "说明本次修改"
+git -C source/s-parameter-viewer push -u origin HEAD
 ```
 
 首次推送会要求 GitHub 认证。HTTPS 方式可使用 Git Credential Manager 或 Personal Access Token；

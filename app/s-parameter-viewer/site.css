@@ -31,6 +31,7 @@
 body.sp-site-page {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
+  transition: none;
 }
 
 body.sp-site-page #app {

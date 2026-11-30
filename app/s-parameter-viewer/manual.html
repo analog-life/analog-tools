@@ -57,8 +57,8 @@
     <section class="manual-section" id="quick-start">
       <h2>快速上手</h2>
       <ol>
-        <li>首次打开会显示明确标注的两端口示例网络。点击工具栏的<strong>打开</strong>按钮，或按 <kbd>Ctrl+O</kbd>，选择本地 <code>.sNp</code> 文件。</li>
-        <li>文件读取成功后，标题下方会显示文件名、端口数和参考阻抗。解析失败时会给出错误原因，并保留当前图表。</li>
+        <li>首次打开会显示两端口示例网络。点击工具栏的<strong>打开</strong>按钮，或按 <kbd>Ctrl+O</kbd>，选择本地 Touchstone 文件。</li>
+        <li>文件读取成功后，标题下方会显示文件名、端口数和参考阻抗。解析失败时，弹窗会显示文件名和错误原因，当前图表可继续使用。</li>
         <li>用布局按钮切换单图、左右分栏、上下分栏或四宫格；单击某个子图将其选中，再设置该子图的显示形式。</li>
         <li>鼠标左键拖拽空白区域平移，右键拖拽框选缩放，按 <kbd>F</kbd> 恢复未锁定轴的自适应范围。</li>
         <li>按 <kbd>V</kbd> 添加纵向标尺；将鼠标靠近曲线并按 <kbd>M</kbd> 添加标点。测量值会随频率位置更新。</li>
@@ -68,13 +68,13 @@
     <section class="manual-section" id="files">
       <h2>Touchstone 文件支持</h2>
       <ul>
-        <li>支持 <code>.s1p</code> 至 <code>.s16p</code> 数字扩展名，最多 16 个端口；也接受 <code>.snp</code> 和 <code>.ts</code> 扩展名。</li>
-        <li>支持 Touchstone 1.x 的 Hz、kHz、MHz、GHz 频率单位，以及 RI、MA、DB 三种复数表示。</li>
-        <li>两端口文件使用规范规定的 <code>S11、S21、S12、S22</code> 数据顺序；三端口及以上按行主序读取。</li>
-        <li>支持注释、行内注释和默认参考阻抗。选项行必须位于数据之前，各频点必须严格递增。</li>
+        <li>支持 <code>.s1p</code> 至 <code>.s16p</code>、<code>.snp</code> 和 <code>.ts</code>，最多 16 个端口。通用扩展名的 Touchstone 1.x 文件按每个频点的矩阵大小识别端口数，Touchstone 2.0 和 2.1 文件从 <code>[Number of Ports]</code> 读取端口数。</li>
+        <li>支持 Hz、kHz、MHz、GHz 频率单位及 RI、MA、DB 数据格式。Touchstone 2.x 还支持按声明的顺序读取两端口数据，以及 <code>Full</code>、<code>Lower</code>、<code>Upper</code> 矩阵。</li>
+        <li>支持逐端口实数参考阻抗和文件预先计算的混合模 S 参数。只绘制网络数据中的 S 参数曲线。</li>
+        <li>选项行必须位于数据之前，频点必须严格递增。0 Hz 可在线性频率轴上显示。</li>
         <li>任一下标达到两位数时，界面使用 <code>S(1,11)</code>、<code>S(11,1)</code> 等无歧义标签。</li>
       </ul>
-      <p>当前不支持 Touchstone 2.0、Y／Z／G／H 参数、噪声数据、分段扫描、矩阵省略或三角格式，以及逐端口不同或复数参考阻抗。</p>
+      <p>文件结构不完整、频率回跳或重复、端口数超过 16，或选项行指定 Y／Z／G／H 参数时，阅读器会弹窗说明错误原因。</p>
     </section>
 
     <section class="manual-section" id="plots">
@@ -114,10 +114,10 @@
       <h2>标尺与标点测量</h2>
       <ul>
         <li>按 <kbd>V</kbd> 添加一根纵向标尺，可连续添加多根。标尺显示频率和各可见曲线的读数；工具栏的标尺按钮统一控制显隐。</li>
-        <li>靠近曲线按 <kbd>M</kbd> 创建单点标点。继续按 <kbd>D</kbd> 会创建链式标点，并显示与上一个标点的频率差和量值差。</li>
+        <li>靠近曲线按 <kbd>M</kbd> 创建单点标点。史密斯圆和极坐标图显示该点的频率、S 参数实部（Re）和虚部（Im）。在 XY 图中继续按 <kbd>D</kbd> 可创建链式标点，显示与上一个标点的频率差和量值差。</li>
         <li>按 <kbd>A</kbd> 创建固定配对起点，再按 <kbd>B</kbd> 创建终点并显示 <strong>B − A</strong> 差值；之后按 A 或 B 可重新放置对应端点。</li>
-        <li>单击标尺或标点只选中，拖动超过 4 px 才移动。选中后滚轮可逐点调整，滚轮向上提高频率。</li>
-        <li>按 <kbd>Q</kbd> 编辑选中的标尺或标点；标点既可输入频率，也可输入目标值并寻找最近的曲线等值点。</li>
+        <li>单击标尺或标点可选中，拖动超过 4 px 可移动。在 XY 图中，选中后也可用滚轮调整频率。</li>
+        <li>按 <kbd>Q</kbd> 编辑选中的标尺或标点频率。XY 标点也可输入目标值并寻找最近的曲线等值点。</li>
         <li>按 <kbd>Del</kbd> 删除选中的标尺或标点。移出当前坐标范围的测量对象不会绘制，状态栏会提示数量，恢复范围后重新显示。</li>
       </ul>
     </section>
@@ -131,6 +131,7 @@
         <li>标题下方显示完整端口映射和参考阻抗：单端为 <code>Z0</code>，差模为 <code>2Z0</code>，共模为 <code>Z0/2</code>。</li>
       </ol>
       <p>不同的差分端口配对会产生不同的混合模结果。比较数据前，请确认端口顺序、正负端方向以及原文件的参考阻抗一致。</p>
+      <p>在阅读器中计算混合模时，各物理端口须使用相同参考阻抗。对于已含混合模数据的文件，阅读器直接使用文件中的端口映射。</p>
     </section>
 
     <section class="manual-section" id="shortcuts">
@@ -153,6 +154,7 @@
     <section class="manual-section" id="export">
       <h2>导出、主题与隐私</h2>
       <ul>
+        <li>通过“文件 → 首选项”中的“语言”，或点击主题按钮左侧的 A文 图标，可在简体中文和英文之间切换。语言偏好仅保存在当前浏览器的 <code>localStorage</code> 中，键名为 <code>at-sp-language</code>。</li>
         <li>按 <kbd>Ctrl+S</kbd> 或点击导出按钮，将当前子图保存为独立 SVG。曲线颜色会随当前浅色或深色主题写入文件，网格、标尺和标点保持当前显示状态。</li>
         <li>“编辑 → 复制当前读数”可复制当前标尺及各曲线交点的文本，便于整理测量记录。</li>
         <li>主题默认跟随系统，也可手动切换。偏好仅保存在当前浏览器的 <code>localStorage</code> 中，键名为 <code>at-theme</code>。</li>
