@@ -58,7 +58,7 @@
       <h2>快速入门</h2>
       <ol>
         <li>点击中间标签栏的 <strong>+</strong> 新建原理图。将鼠标移到画布，按 <kbd>I</kbd>，依次搜索并放置电压源、电阻、电容和 GND。选中元件后可在<strong>属性</strong>里设置数值。需要调整朝向时，选中元件并按 <kbd>R</kbd>。</li>
-        <li>按 <kbd>W</kbd> 接线。把电压源正端接到电阻一端，电阻另一端接到电容一端。电容另一端和电压源负端接到 GND。将鼠标移到终点，在吸附预览正确时按 <kbd>Enter</kbd> 或双击完成。</li>
+        <li>按 <kbd>W</kbd> 接线。把电压源正端接到电阻一端，电阻另一端接到电容一端。电容另一端和电压源负端接到 GND。当预览吸附到目标引脚时，单击完成连线。</li>
         <li>按 <kbd>L</kbd> 添加标签，把电压源正端所在网络标为 <code>VIN</code>，把电阻与电容之间的网络标为 <code>VOUT</code>。按 <kbd>F</kbd> 让整个电路适合画布。</li>
         <li>打开右侧<strong>分析</strong>，将输入正端设为 <code>VIN</code>、输出正端设为 <code>VOUT</code>，两个负端都选接地网络，然后计算。也可切到<strong>网表</strong>查看 SPICE 或 Spectre 文本。</li>
         <li>在标签栏选择<strong>导出</strong>，用原理图 JSON 保存可编辑备份，用 SVG 或 PNG 保存图片。</li>
@@ -89,7 +89,7 @@
 
     <section class="manual-section" id="wires">
       <h2>布线、网络标签和总线</h2>
-      <p>用 <kbd>W</kbd> 绘普通导线，用 <kbd>Shift+W</kbd> 绘宽导线。点击引脚、已有导线或网格点开始。移动时关注吸附标记和路线预览，单击添加拐点，终点处双击或按 <kbd>Enter</kbd> 完成。绘制中按 <kbd>Esc</kbd> 可取消。</p>
+      <p>用 <kbd>W</kbd> 绘普通导线，用 <kbd>Shift+W</kbd> 绘宽导线。点击引脚、已有导线或网格点开始。移动时关注吸附标记和路线预览，单击空白网格添加拐点。终点吸附到引脚或已有导线时单击完成，悬空终点可双击或按 <kbd>Enter</kbd> 完成。绘制中按 <kbd>Esc</kbd> 可取消。</p>
       <p>用 <kbd>L</kbd> 输入网络名并确认，然后在导线或连接点的吸附位置点击放置。输入和放置阶段都可按 <kbd>Esc</kbd>。同一图页中，名称完全相同的网络标签会连接对应导线，即使它们在画面上分开。标签严格区分大小写，例如 <code>OUT</code> 和 <code>out</code> 是两个名称。</p>
       <p>用 <code>OUT&lt;7:0&gt;</code> 表示 8 位总线。单独使用第 3 位时，可在一条独立导线上放置 <code>OUT&lt;3&gt;</code> 标签。子图端口也可以使用总线范围，父图接线时检查位宽和位序。交叉位置的圆点表示真实电气连接。跨线桥只改变未连接交叉的显示方式。</p>
     </section>
@@ -100,6 +100,7 @@
       <table>
         <thead><tr><th scope="col">快捷键</th><th scope="col">操作</th></tr></thead>
         <tbody>
+          <tr><td><kbd>Q</kbd></td><td>选中单个元件后打开属性窗口。修改随输入确认保存，可撤销。</td></tr>
           <tr><td><kbd>M</kbd> / <kbd>Shift+M</kbd></td><td>保持连接移动 / 仅移动所选对象，未选导线留在原处。</td></tr>
           <tr><td><kbd>C</kbd></td><td>复制点选或框选对象。复制子图符号会创建同一子图的新实例。</td></tr>
           <tr><td><kbd>R</kbd></td><td>已选器件就地旋转 90°。空选区时先点器件，再点击放置位置，可连续操作。</td></tr>
@@ -163,7 +164,7 @@
 
     <section class="manual-section" id="agent">
       <h2>本机 AI 协作</h2>
-      <p>在编辑器打开 <strong>AI → 交给 AI 修改 → 复制文本</strong>，把提示词交给具有终端和进程权限的本机 Agent。连接器未运行时，提示词会引导 Agent 从当前站点下载带版本号的连接器，核对公布的 SHA-256，再用 Node.js 22.13 或更高版本直接启动；无需下载源码、执行 <code>npm install</code> 或构建。远程或隔离环境中的 Agent 无法在你的电脑上启动连接器，此时需自行从 <a href="https://github.com/analog-life/GmKing-schematic-editor/tree/1.0.1-beta" target="_blank" rel="noopener">1.0.1-beta 源码</a>目录运行 <code>npm run agent:connector</code>。若浏览器询问本地网络权限，允许当前页面访问本机连接器。配对码两分钟内可使用一次，连接后会话最长两小时。</p>
+      <p>在编辑器打开 <strong>AI → 交给 AI 修改 → 复制文本</strong>，把提示词交给具有终端和进程权限的本机 Agent。连接器未运行时，提示词会引导 Agent 从当前站点下载带版本号的连接器，核对公布的 SHA-256，再用 Node.js 22.13 或更高版本直接启动；无需下载源码、执行 <code>npm install</code> 或构建。远程或隔离环境中的 Agent 无法在你的电脑上启动连接器，此时需自行从 <a href="https://github.com/analog-life/GmKing-schematic-editor/tree/1.0.1-beta" target="_blank" rel="noopener">1.0.1-beta 源码</a>目录运行 <code>npm run agent:connector</code>。若浏览器询问本地网络权限，允许当前页面访问本机连接器。配对码15 分钟内可使用一次，连接后会话最长两小时。</p>
       <p>AI 弹窗的状态区上方有分割线，“当前状态：”后的文案会随人工编辑、等待配对、已连接、暂停和离线状态更新。Agent 通过本机连接器读取结构化图纸和修订号。一次提交对应一次可撤销事务。手工修改后，基于旧修订号的写入会被拒绝，Agent 需要重新读取。绿色提示表示已连接，琥珀色提示表示暂停或离线。使用暂停、取消连接或收回编辑权管理会话。图纸仅经本机连接器在页面和 Agent 之间传递，不会上传到网站服务器。</p>
     </section>
   </article>
@@ -184,7 +185,7 @@
       <h2>Quick start</h2>
       <ol>
         <li>Click <strong>+</strong> in the document tab strip. With the pointer over the canvas, press <kbd>I</kbd> and place a voltage source, a resistor, a capacitor and GND. Select each part to set its values in <strong>Properties</strong>. Press <kbd>R</kbd> with a part selected to adjust its orientation.</li>
-        <li>Press <kbd>W</kbd> and wire the source positive terminal to the resistor, then the resistor to the capacitor. Connect the source negative terminal and the capacitor's other terminal to GND. Finish each wire with <kbd>Enter</kbd> or a double-click at the previewed endpoint.</li>
+        <li>Press <kbd>W</kbd> and wire the source positive terminal to the resistor, then the resistor to the capacitor. Connect the source negative terminal and the capacitor's other terminal to GND. Click the snapped destination pin once to finish each wire.</li>
         <li>Press <kbd>L</kbd> to label the source net <code>VIN</code> and the resistor-capacitor junction <code>VOUT</code>. Press <kbd>F</kbd> to fit the circuit.</li>
         <li>In <strong>Analysis</strong>, select <code>VIN</code> and <code>VOUT</code> as the positive input and output, and ground as both negative terminals. Compute the result or open <strong>Netlist</strong> for SPICE and Spectre text.</li>
         <li>Use <strong>Export</strong> in the tab strip. Schematic JSON gives you an editable backup, while SVG and PNG give you images.</li>
@@ -199,7 +200,7 @@
 
     <section class="manual-section" id="en-parts">
       <h2>Parts, templates and shapes</h2>
-      <p>Press <kbd>I</kbd> to open Add Instance. Choose a library and a cell, then check the symbol and properties on the right. Set values such as resistance or MOS W/L before placing a part. For a template, choose each internal component in the right column to set its parameters. Click <strong>Place</strong> or press <kbd>Enter</kbd> in the cell search, then click the canvas. Press <kbd>Esc</kbd> to leave placement.</p>
+      <p>Press <kbd>I</kbd> to open Add Instance. Choose a library and a cell, then check the symbol and properties on the right. Set values such as resistance or MOS W/L before placing a part. For a template, choose each internal component in the right column to set its parameters. Click <strong>Place</strong> or press <kbd>Enter</kbd> after selecting a cell, then click the canvas. Press <kbd>Esc</kbd> to leave placement.</p>
       <ul>
         <li>Place a rectangle by its opposite corners and a triangle by its three vertices.</li>
         <li>For a circle, click the center, then click again to set the previewed radius. Drag the four cardinal handles after placement to make an ellipse.</li>
@@ -211,7 +212,7 @@
 
     <section class="manual-section" id="en-wires">
       <h2>Wires, net labels and buses</h2>
-      <p>Use <kbd>W</kbd> for a wire or <kbd>Shift+W</kbd> for a wide wire. Start at a pin, an existing wire or a grid point. Use the snap marker and route preview to place bends. Finish with <kbd>Enter</kbd> or a double-click at the endpoint. Press <kbd>Esc</kbd> to cancel.</p>
+      <p>Use <kbd>W</kbd> for a wire or <kbd>Shift+W</kbd> for a wide wire. Start at a pin, an existing wire or a grid point. Use the snap marker and route preview to place bends. Click a pin or existing wire once to finish. To leave the endpoint floating, double-click it or press <kbd>Enter</kbd>. Press <kbd>Esc</kbd> to cancel.</p>
       <p>Press <kbd>L</kbd>, enter a name, confirm it and place the label near a snapped wire or junction. Matching labels connect wires on the same sheet even when the wires are apart. Names are case-sensitive, so <code>OUT</code> and <code>out</code> are separate. Use <code>OUT&lt;7:0&gt;</code> for a bus and <code>OUT&lt;3&gt;</code> on a separate wire to use bit 3. Check the width and bit order when wiring a bus port. Dots identify electrical junctions, while hops show unconnected crossings.</p>
     </section>
 
@@ -221,6 +222,7 @@
       <table>
         <thead><tr><th scope="col">Shortcut</th><th scope="col">Action</th></tr></thead>
         <tbody>
+          <tr><td><kbd>Q</kbd></td><td>Open Properties for a single selected component. Confirmed field edits can be undone.</td></tr>
           <tr><td><kbd>M</kbd> / <kbd>Shift+M</kbd></td><td>Move with connections / Move objects while leaving unselected wiring in place.</td></tr>
           <tr><td><kbd>C</kbd></td><td>Copy. A copied subcircuit symbol refers to the same child sheet.</td></tr>
           <tr><td><kbd>R</kbd></td><td>Rotate the selected part in place. With no selection, pick a part and click its destination.</td></tr>
@@ -280,7 +282,7 @@
 
     <section class="manual-section" id="en-agent">
       <h2>Local AI collaboration</h2>
-      <p>Choose <strong>AI → Hand off to AI → Copy text</strong> and give the prompt to a local Agent with terminal and process permissions. If the connector is not running, the prompt directs the Agent to download the versioned connector from this site, verify its published SHA-256, and start it directly with Node.js 22.13 or newer. No source checkout, <code>npm install</code>, or build is needed. A remote or isolated Agent cannot start a connector on your computer; in that case, run <code>npm run agent:connector</code> in the <a href="https://github.com/analog-life/GmKing-schematic-editor/tree/1.0.1-beta" target="_blank" rel="noopener">1.0.1-beta source</a> directory yourself. Permit local network access if your browser requests it. A pairing code works once within two minutes. A paired session lasts up to two hours.</p>
+      <p>Choose <strong>AI → Hand off to AI → Copy text</strong> and give the prompt to a local Agent with terminal and process permissions. If the connector is not running, the prompt directs the Agent to download the versioned connector from this site, verify its published SHA-256, and start it directly with Node.js 22.13 or newer. No source checkout, <code>npm install</code>, or build is needed. A remote or isolated Agent cannot start a connector on your computer; in that case, run <code>npm run agent:connector</code> in the <a href="https://github.com/analog-life/GmKing-schematic-editor/tree/1.0.1-beta" target="_blank" rel="noopener">1.0.1-beta source</a> directory yourself. Permit local network access if your browser requests it. A pairing code works once within 15 minutes. A paired session lasts up to two hours.</p>
       <p>A divider separates the AI dialog's status area. The text after <strong>Current status:</strong> follows manual editing, pairing, connection, suspension, and offline states. The local connector provides a structured snapshot and a revision number. Each accepted transaction creates an Undo entry. Manual edits advance the revision and stale AI submissions are rejected. The green indicator shows a connection and amber shows suspension or an offline connector. Use Suspend, Disconnect or Reclaim editing to control the session. Schematic data passes only between the page and Agent through the local connector and is not uploaded to the website server.</p>
     </section>
   </article>

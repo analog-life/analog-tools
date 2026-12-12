@@ -83,6 +83,18 @@ git -C source/schematic-editor merge upstream/main
 
 有同步上游的任务时，先查看上游改动与本仓库的差异，再在目标分支上合并、构建和验证。
 
+## Web 界面与站点边界
+
+开发前核对[统一视觉规范](../AGENTS.md#统一视觉规范)和[工具站公共组件](../app/README.md#双层底部状态栏)。各独立仓库保留本地主题值，不从外层目录加载运行时资源。A 蓝白浅色、C 石墨灰与薄荷绿深色均采用直线网格，专用坐标系除外。
+
+| 子项目维护入口 | 工具负责 | 工具站负责 |
+|---|---|---|
+| `schematic-editor/AGENTS.md` 与 `README.md` | Web 工作区、画布、操作提示和日志 | GmKing 项目、MIT、原作者及绘制内容隐私说明 |
+| `s-parameter-viewer/README.md` | 图表、图例、文件信息和标尺读数 | 源码、Lucide 许可及文件本地分析说明 |
+| `wavedrom/README.md` 的 Analog Tools 集成说明 | 上游 WaveDrom 提供时序渲染 | 站点编辑与预览工作区、WaveDrom 署名及本地处理说明 |
+
+站点版及后续新增工具统一复用双层底部状态栏，只替换开源信息和隐私说明。工具状态在上，网站信息在下。下层桌面单行高 34 px、字号 12 px、左右各 22 px、顶部细线 1 px，版权和备案链接由站点统一维护。独立构建、嵌入库及宿主插件不引入网站信息栏。
+
 ## 与网站部署的关系
 
 `source/` 用于维护源码。站点发布时，从目标版本构建并更新 `app/` 中相应工具的静态资源。需要发布包时再写入 `outputs/`。Schematic Editor 的版本对应与维护要求见 [交接手册](../docs/schematic-editor/handoff.md)。
