@@ -75,7 +75,7 @@ app/
 | 工具 | 上层保留的反馈 | 下层开源信息 | 下层隐私说明 |
 |---|---|---|---|
 | Schematic Editor | 操作提示、日志入口 | 基于开源项目 [GmKing Schematic Editor](https://github.com/KingsAnalog/GmKing-schematic-editor)（MIT 许可）· 原作者 RarityBrown | 绘制内容仅保存在本浏览器，不会上传。 |
-| S 参数阅读器 | 文件、标尺读数、频率范围、频点数 | [S 参数阅读器 1.0.1 源码](https://github.com/analog-life/s-parameter-viewer) · 图标 [Lucide](https://lucide.dev/) (ISC) | 纯前端本地分析，文件不上传。 |
+| S 参数阅读器 | 文件、标尺读数、频率范围、频点数 | [S 参数阅读器 1.0.2 源码](https://github.com/analog-life/s-parameter-viewer) · 图标 [Lucide](https://lucide.dev/) (ISC) | 纯前端本地分析，文件不上传。 |
 | WaveDrom | WaveJSON 编辑与预览反馈，保留错误提示 | 基于开源项目 [WaveDrom](https://github.com/wavedrom/wavedrom) 构建（MIT 许可）· 原作者 Aliaksei Chapyzhenka | 时序图在本浏览器中生成，内容不会上传。 |
 
 以上为中文示例。根据实际版本维护源码链接和署名，随工具语言切换相应说明。原项目、作者及依赖许可文件仍须保留。

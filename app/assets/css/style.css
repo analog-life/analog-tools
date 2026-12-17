@@ -1,59 +1,22 @@
-/* ============================================================
-   Analog Tools 共享样式
-   配色：OKLCH 三层令牌（原始 → 语义 → 组件）
-   主题：默认跟随系统（prefers-color-scheme），
-         <html data-theme="dark|light"> 可手动覆盖
-   ============================================================ */
-
-/* ---------- 浅色（默认） ---------- */
 :root {
-  --bg:        oklch(0.975 0.008 90);   /* 暖纸白 */
-  --bg-elev:   oklch(0.992 0.005 90);
-  --text:      oklch(0.28 0.02 60);
-  --text-2:    oklch(0.47 0.02 70);
-  --border:    oklch(0.905 0.012 80);
-  --accent:    oklch(0.58 0.13 55);     /* 铜色 */
-  --accent-strong: oklch(0.5 0.13 52);
-  --accent-soft:   oklch(0.58 0.13 55 / 0.12);
-  --art:       oklch(0.55 0.06 70 / 0.13);
-  --shadow:    0 1px 2px oklch(0.3 0.02 60 / 0.05), 0 4px 14px oklch(0.3 0.02 60 / 0.06);
-  --shadow-hover: 0 2px 4px oklch(0.3 0.02 60 / 0.07), 0 10px 26px oklch(0.3 0.02 60 / 0.12);
-  color-scheme: light;
+  color-scheme: light dark;
+  --bg: light-dark(#f4f7fb, #141a21);
+  --bg-elev: light-dark(#fff, #191f28);
+  --canvas: light-dark(#fdfefe, #10151c);
+  --grid: light-dark(#e7ecf3, #24303d);
+  --text: light-dark(#1b283c, #e3eaf0);
+  --text-2: light-dark(#566981, #a2b1c4);
+  --border: light-dark(#e0e6ef, #2c3845);
+  --accent: light-dark(#205fea, #55dfbd);
+  --accent-strong: light-dark(#154bc3, #88f3d7);
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, var(--bg-elev));
+  --s11: light-dark(#15828b, #82aaff);
+  --shadow: 0 4px 16px #14284b06;
+  --shadow-hover: 0 8px 28px #101e371a;
+  --art: light-dark(oklch(0.55 0.06 70 / 0.13), oklch(0.78 0.06 78 / 0.11));
 }
-
-/* ---------- 深色：跟随系统（未被手动覆盖时） ---------- */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg:        oklch(0.215 0.014 70); /* 暖炭黑 */
-    --bg-elev:   oklch(0.26 0.015 70);
-    --text:      oklch(0.92 0.01 90);
-    --text-2:    oklch(0.72 0.015 80);
-    --border:    oklch(0.345 0.015 70);
-    --accent:    oklch(0.74 0.12 62);
-    --accent-strong: oklch(0.8 0.12 65);
-    --accent-soft:   oklch(0.74 0.12 62 / 0.16);
-    --art:       oklch(0.78 0.06 78 / 0.11);
-    --shadow:    0 1px 2px oklch(0 0 0 / 0.3), 0 4px 14px oklch(0 0 0 / 0.35);
-    --shadow-hover: 0 2px 4px oklch(0 0 0 / 0.35), 0 10px 26px oklch(0 0 0 / 0.45);
-    color-scheme: dark;
-  }
-}
-
-/* ---------- 深色：手动切换 ---------- */
-:root[data-theme="dark"] {
-  --bg:        oklch(0.215 0.014 70);
-  --bg-elev:   oklch(0.26 0.015 70);
-  --text:      oklch(0.92 0.01 90);
-  --text-2:    oklch(0.72 0.015 80);
-  --border:    oklch(0.345 0.015 70);
-  --accent:    oklch(0.74 0.12 62);
-  --accent-strong: oklch(0.8 0.12 65);
-  --accent-soft:   oklch(0.74 0.12 62 / 0.16);
-  --art:       oklch(0.78 0.06 78 / 0.11);
-  --shadow:    0 1px 2px oklch(0 0 0 / 0.3), 0 4px 14px oklch(0 0 0 / 0.35);
-  --shadow-hover: 0 2px 4px oklch(0 0 0 / 0.35), 0 10px 26px oklch(0 0 0 / 0.45);
-  color-scheme: dark;
-}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 /* ---------- 基础 ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -483,4 +446,45 @@ main { flex: 1; }
     animation: none !important;
     transition: none !important;
   }
+}
+
+.tool-info, .tool-info > div, .tool-info span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 7px;
+}
+.tool-info {
+  flex: none;
+  padding: 6px 22px;
+  min-height: 34px;
+  gap: 5px 20px;
+  border-top: 1px solid light-dark(#dce4ef, #303b49);
+  background: var(--bg);
+  color: var(--text-2);
+  font: 12px/1.4 "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+.tool-info .beian-sep { margin: 0; }
+.tool-info .beian { font: inherit; margin: 0; }
+.tool-info a { color: light-dark(#384e69, #cfdae7); white-space: nowrap; }
+.tool-info a:hover { color: var(--accent); text-decoration: underline; }
+.tool-info svg { flex: none; width: 15px; height: 15px; color: var(--accent); }
+.tool-credit > a { font-weight: 600; }
+.tool-credit > a::after { content: " ↗"; color: var(--accent); }
+.tool-privacy { padding-left: 12px; border-left: 1px solid var(--border); }
+@media (min-width: 1300px) {
+  .tool-info { justify-content: space-between; }
+}
+@media (max-width: 1299px) {
+  .tool-info > div { width: 100%; }
+}
+@media (max-width: 760px) {
+  html:has(body.app-page), body.app-page { overflow: auto; height: auto; }
+  body.app-page > #app, body.app-page > main { min-height: 85dvh; }
+  .tool-info { padding: 10px 12px; gap: 8px; text-align: center; }
+  .tool-privacy { border: 0; padding: 0; }
+  .tool-info .beian { flex-direction: column; }
+  .tool-info .beian-sep { display: none; }
+  .tool-info > div:last-child { flex-direction: column; }
 }
