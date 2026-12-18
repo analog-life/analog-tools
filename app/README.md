@@ -3,11 +3,14 @@
 `analog-life.com/tools/` 的静态小工具合集。纯 HTML / CSS / JS，无构建步骤，
 所有计算均在访客浏览器本地完成，不向服务器回传任何数据。
 
+仓库总览见 [README.md](../README.md) 与 [README.en.md](../README.en.md)。
+
 ## 目录结构
 
 ```
 app/
 ├── index.html            ← 工具目录首页（/tools/ 的入口）
+├── sitemap.xml           ← 站点地图（部署为 /tools/sitemap.xml）
 ├── assets/
 │   ├── css/style.css     ← 全站共享样式（浅色 / 深色主题变量）
 │   ├── css/manual.css    ← 各工具使用手册的共享样式
@@ -15,7 +18,7 @@ app/
 │   ├── js/tools.js       ← ★ 工具目录数据（添加工具改这里）
 │   └── img/favicon.svg
 ├── s-parameter-viewer/   ← S 参数文件阅读器（含使用手册 manual.html）
-├── schematic/            ← Schematic Editor 1.0.1-beta（含使用手册 manual.html）
+├── schematic/            ← Schematic Editor 1.1.1（含使用手册 manual.html）
 │   ├── assets/           ← 带内容哈希的构建产物（含独立 JointJS chunk）
 │   ├── vendor/mathjax/   ← 按需加载的本地 MathJax 4.1.3 单文件（Apache-2.0）
 │   └── LICENSE / THIRD_PARTY_LICENSES.txt
@@ -27,7 +30,7 @@ app/
 
 ## 统一视觉规范
 
-以下是 2026-12-13 确认的工具站设计目标，实施前仍可看到旧版页面。适用范围为 `/tools/` 首页、工具工作区和手册，不包含 WordPress 主站。维护时与[项目开发约束](../AGENTS.md#统一视觉规范)同步。
+以下是 2026-12-13 确认的工具站设计目标。适用范围为 `/tools/` 首页、工具工作区和手册，不包含 WordPress 主站。维护时与[项目开发约束](../AGENTS.md#统一视觉规范)同步。
 
 | 元素 | A 浅色 · 蓝白 | C 深色 · 石墨灰与薄荷绿 |
 |---|---|---|
@@ -84,12 +87,12 @@ app/
 
 - **WaveDrom 3.8.0**（MIT © 2011-2026 Aliaksei Chapyzhenka），
   原项目 <https://github.com/wavedrom/wavedrom>，本地化于 `wavedrom/vendor/`。
-- **Schematic Editor 1.0.1-beta** 源自
+- **Schematic Editor 1.1.1** 源自
   <https://github.com/KingsAnalog/GmKing-schematic-editor>
   （MIT © 2026 RarityBrown），构建产物与许可文本位于 `schematic/`。
   画布使用 JointJS（MPL-2.0），公式渲染使用本地化的 MathJax 4.1.3
   （Apache-2.0，`schematic/vendor/mathjax/`）。
-- 编辑器构建资源来自 `source/schematic-editor/` 的 Web 产物。站点维护入口、首选项、样式和手册。版本和同步步骤见 [开发交接](../docs/schematic-editor/handoff.md)。
+- 编辑器构建资源来自 `source/schematic-editor/` 的 Web 产物。站点维护入口、首选项、样式和手册。版本和同步步骤记录在本地开发工作区的 `docs/schematic-editor/handoff.md`。
 
 ## 添加一个新工具
 
@@ -106,8 +109,8 @@ app/
    }
    ```
 
-3. 按[首页布局](#工具站首页布局)准备本地示意图、工具入口 `/tools/my-tool/` 和手册 `my-tool/manual.html`。链接使用相对路径。以上代码是当前登记格式，新增工具不应单独修改布局规则。
-4. 按[双层底部状态栏](#双层底部状态栏)接入公共组件，提供该工具的开源信息和隐私说明，确认工具原有状态反馈可用。
+3. 按[首页布局](#工具站首页布局)在首页以 `demo-文件夹名` 为 SVG symbol ID 准备本地示意图、工具入口 `/tools/my-tool/` 和手册 `my-tool/manual.html`。链接使用相对路径。以上代码是当前登记格式，新增工具不应单独修改布局规则。
+4. 按[双层底部状态栏](#双层底部状态栏)接入公共组件。在工作区后放置 `<footer class="tool-info"><div><span class="tool-credit">项目外链与署名</span><span class="tool-privacy">本地隐私说明</span></div></footer>`，随后加载 `../assets/js/tool-footer.js`。提供该工具的开源信息和隐私说明，确认工具原有状态反馈可用。
 5. 在浅色和深色下检查单行与多行首页、滚动吸附和手册链接。验证宽屏信息栏、窄屏换行及 375 px 手机端的实际操作，确认画布、读数、署名和备案链接都可见且可用。
 
 ## 主题（深色模式）
@@ -115,16 +118,38 @@ app/
 - 默认跟随浏览器的 `prefers-color-scheme`，无需任何设置。
 - 普通工具可用页头按钮手动切换。Schematic Editor 通过 Options 更改颜色模式，站点版默认简体中文。主题选择保存在访客浏览器的 `localStorage`
   （键名 `at-theme`，仅本浏览器生效，不上传）。清除该键即恢复跟随系统。
+- 新页面在站点图标的 `<link rel="icon">` 上加 `data-site-favicon`，并加载共享的
+  `assets/js/favicon.js`。脚本根据页面当前生效的主题选择浅色或深色 SVG。
 
 ## 部署到主站
 
-把 `index.html`、`assets/` 和各工具文件夹上传到 WordPress 网站根目录下的
-`tools/` 文件夹即可（与 `wp-admin`、`wp-content` 同级新建 `tools/`）。
-**不要上传** `dev-server.js`、`package.json`、`README.md`。
+把 `index.html`、`sitemap.xml`、`sitemap.html`、`assets/` 和各工具文件夹上传到 WordPress 网站
+根目录下的 `tools/` 文件夹（与 `wp-admin`、`wp-content` 同级）。当前整站候选包
+为 `../outputs/analog-tools-site-candidate-r2.zip`，归档根为 `tools/`，包含首页、
+站点地图、共享 `assets/`、三个工具及其本地资源和许可，**不包含**开发服务器、
+package.json、仓库 README、`source/`、维护文档和测试证据。解压到网站根目录即可
+得到 `/tools/`；不要上传 `dev-server.js`、`package.json` 或仓库 README。
 
 仅部署 WaveDrom 和 Schematic Editor 时，可使用已打包的 `../outputs/analog-tools-wavedrom-schematic-1.0.1-beta.zip`。该包自带 `tools/`，应解压到网站根目录，首页仅列这两个工具。完整 `app/` 的工具目录保留所有工具。
 Apache / Nginx 会优先返回真实目录中的文件，WordPress 不受影响，也无需修改
 `.htaccess` 或伪静态规则。
+
+历史 WaveDrom 增量包 `../outputs/analog-tools-wavedrom-task06-candidate.zip` 包含
+`tools/wavedrom/` 的 14 个文件。新版图标和连接权限反馈使用本次整站候选包。
+
+部署前备份整个 `tools/` 目录，记录成员清单和逐文件 SHA-256。回滚时删除当前
+`tools/` 并恢复完整备份，不要只覆盖同名文件。部署后确认 `tools/sitemap.xml`
+以 `application/xml` 或 `text/xml` 返回。
+
+## 站点地图
+
+`sitemap.xml` 使用标准 Sitemap 命名空间，收录 `/tools/`、三个工具入口及其
+`manual.html`，共 7 个唯一 HTTPS URL；不收录资源、连接器、测试页或查询参数。
+中英文手册共用一个 URL。当前候选按现有首页和 Schematic 手册链接采用
+`https://www.analog-life.com` 主机，裸域/www 的正式规范主机和跳转需在发布前
+确认。本地预览服务器 `dev-server.js` 已以 `application/xml` 提供 `.xml` 文件。
+XML 页面通过共享主题变量设置浏览器样式。首页页脚链接到 `sitemap.html`，从同一份
+XML 生成工具和手册链接。目录在预览和部署环境均使用当前站点的相对路径。
 
 ## 本地预览
 
@@ -134,3 +159,8 @@ npm run dev -- --port 8080
 ```
 
 也可以直接用 VS Code 的 Live Server 等任意静态服务器打开本目录。
+
+## 本地候选验证注意
+
+Schematic Editor 的 Help 入口使用 `./manual.html`。在暂存站点验收时，检查打开的手册仍位于当前站点。
+已在正式站点复验 r2 的 WaveDrom 允许和拒绝本机网络权限的行为。后续部署时复验这两条路径。

@@ -1,0 +1,60 @@
+@import url("./style.css");
+
+urlset {
+  display: block;
+  width: min(100%, 68rem);
+  margin-inline: auto;
+  padding: clamp(20px, 5vw, 64px);
+  color: var(--text);
+  background: var(--bg);
+  font: 15px/1.6 system-ui, sans-serif;
+  counter-reset: sitemap-row;
+}
+
+urlset::before {
+  content: "工具站站点地图";
+  display: block;
+  margin-bottom: 18px;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 680;
+  line-height: 1.2;
+}
+
+urlset::after {
+  content: "Analog Tools · 从工具站首页的「站点地图」进入可点击的目录。";
+  display: block;
+  margin-top: 16px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+urlset > url {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 12px clamp(12px, 2.5vw, 22px);
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  counter-increment: sitemap-row;
+}
+
+urlset > url + url { border-top: 0; }
+urlset > url:first-child { border-radius: 12px 12px 0 0; }
+urlset > url:last-child { border-radius: 0 0 12px 12px; }
+
+urlset > url::before {
+  content: counter(sitemap-row, decimal-leading-zero);
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+urlset loc {
+  overflow-wrap: anywhere;
+  color: var(--accent-strong);
+}
+
+@media (max-width: 600px) {
+  urlset loc { font-size: 14px; }
+  urlset > url { grid-template-columns: 1.6rem minmax(0, 1fr); gap: 8px; }
+}

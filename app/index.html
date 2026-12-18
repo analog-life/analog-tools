@@ -26,26 +26,67 @@
   } catch (e) { /* 忽略隐私模式下的异常 */ }
 })();
 </script>
-<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml" data-site-favicon>
+<script src="./assets/js/favicon.js" defer></script>
 <link rel="stylesheet" href="./assets/css/style.css">
 </head>
-<body>
-
-<!-- 背景装饰：正弦波与电路走线，颜色跟随主题变量 -->
-<svg class="bg-art" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-  <path d="M-20 180 Q 90 80, 200 180 T 420 180 T 640 180 T 860 180 T 1080 180 T 1300 180 T 1520 180" fill="none"/>
-  <path d="M-20 230 Q 90 150, 200 230 T 420 230 T 640 230 T 860 230 T 1080 230 T 1300 230 T 1520 230" fill="none"/>
-  <path d="M-20 720 Q 120 620, 260 720 T 540 720 T 820 720 T 1100 720 T 1380 720 T 1660 720" fill="none"/>
-  <path d="M960 600 h140 v-90 h120 v-70" fill="none"/>
-  <circle cx="960" cy="600" r="5" class="dot"/>
-  <circle cx="1220" cy="440" r="5" class="dot"/>
-  <path d="M160 560 h110 v80 h90" fill="none"/>
-  <circle cx="160" cy="560" r="5" class="dot"/>
-  <circle cx="360" cy="640" r="5" class="dot"/>
-</svg>
-
+<body class="directory">
 <!-- 图标定义 -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="demo-s-parameter-viewer" viewBox="0 0 324 180">
+    <g stroke-width="2.5" stroke-linecap="round">
+      <path stroke="var(--s11)" d="M2 22C64 22 74 24 85 39S104 72 113 154
+        C119 110 125 100 133 100S153 110 162 154
+        C171 110 183 100 191 100S205 110 211 154
+        C220 72 228 54 239 39S260 22 322 22"/>
+      <path d="M2 131C78 67 76 23 113 23C132 23 143 24 162 23
+        C181 24 192 23 211 23C248 23 246 67 322 131"/>
+    </g>
+    <path stroke="var(--text-2)" stroke-dasharray="4 4" stroke-width="1.2" d="M162 1V180"/>
+    <g stroke="none" fill="currentColor" font-family="monospace" font-size="12">
+      <circle cx="162" cy="23" r="4.5"/><text x="174" y="12">S21</text>
+      <circle cx="162" cy="154" r="4.5" fill="var(--s11)"/><text x="174" y="169" fill="var(--s11)">S11</text>
+    </g>
+  </symbol>
+  <symbol id="demo-schematic" viewBox="-4 0 327 180" stroke-linecap="round">
+    <path d="M6 85H31 M107 85H128 M107 85V24 M215 24H258V109 M236 109H313 M80 133H128"/>
+    <g stroke="var(--text)" stroke-width="2.2">
+      <path d="M31 85h9l4.5-8 9 16 9-16 9 16 9-16 9 16 4.5-8H107
+               M107 24h25l5-9 10 18 10-18 10 18 10-18 10 18 5-9h23"/>
+      <path d="M128 53L236 109 128 165Z M142 85h14 M142 133h14 M149 126v14"/>
+      <path d="M80 133v15 M68 148h24 M73 154h14 M77 160h6"/>
+    </g>
+    <g fill="currentColor" stroke="none">
+      <circle cx="107" cy="85" r="3.8"/><circle cx="258" cy="109" r="3.8"/>
+    </g>
+    <g fill="var(--canvas)">
+      <circle cx="2" cy="85" r="4"/><circle cx="317" cy="109" r="4"/>
+    </g>
+    <g stroke="none" fill="currentColor" font-family="monospace" font-size="12">
+      <text x="-3" y="71">IN</text><text x="298" y="95">OUT</text>
+    </g>
+  </symbol>
+  <symbol id="demo-wavedrom" viewBox="0 0 324 180">
+    <path stroke="var(--text-2)" opacity=".2" stroke-width="1" stroke-dasharray="4 3"
+          d="M57 5v172M90 5v172M123 5v172M156 5v172M189 5v172M222 5v172M255 5v172M288 5v172M321 5v172"/>
+    <path stroke-width="2.4" stroke-linecap="round"
+          d="M57 44V18h16.5v26H90V18h16.5v26H123V18h16.5v26H156V18h16.5v26H189V18h16.5v26H222V18h16.5v26H255V18h16.5v26H288V18h16.5v26H321
+             M57 166H90V140H288V166H321"/>
+    <g stroke="var(--s11)" stroke-width="1.6">
+      <path d="M57 91H90 M288 91H321"/>
+      <path fill="var(--accent-soft)" d="M90 91l6-16h54l6 16-6 16H96Z
+                                        M156 91l6-16h54l6 16-6 16H162Z
+                                        M222 91l6-16h54l6 16-6 16H228Z"/>
+    </g>
+    <g stroke="none" font-family="monospace" font-size="12">
+      <g fill="var(--text-2)" text-anchor="end">
+        <text x="33" y="35">CLK</text><text x="33" y="96">DATA</text><text x="33" y="157">EN</text>
+      </g>
+      <g fill="currentColor" text-anchor="middle">
+        <text x="123" y="96">A0</text><text x="189" y="96">A1</text><text x="255" y="96">A2</text>
+      </g>
+    </g>
+  </symbol>
   <symbol id="i-wave" viewBox="0 0 24 24">
     <path d="M2 12 H6 V5 H12 V19 H18 V12 H23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
@@ -74,7 +115,8 @@
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="https://www.analog-life.com/">analog-life.com</a>
+    <a class="brand" href="https://www.analog-life.com/"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M1 18h6L12 4l10 28 6-14h7"/></svg>Analog Life</a>
+    <a class="home-link" href="https://www.analog-life.com/">返回主站 ↗</a>
     <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="切换深色模式">
       <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
       <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
@@ -84,24 +126,25 @@
 
 <main class="wrap">
   <section class="hero">
-    <h1>Analog Tools</h1>
-    <p class="tagline">为模拟与射频电路学习者准备的小工具合集</p>
-    <p class="hint">纯前端实现 · 所有计算均在浏览器本地完成，不向服务器发送任何数据</p>
+    <svg id="wave-art" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <h1>Analog <span>Tools</span></h1>
+    <p class="tagline">为模拟与射频电路设计准备的在线工具箱</p>
   </section>
 
   <section aria-label="工具列表">
-    <div id="tool-grid" class="tool-grid"></div>
+    <div tabindex="0" aria-label="工具列表" id="tool-grid" class="tool-grid"></div>
     <p id="empty-state" class="empty" hidden>工具正在准备中，敬请期待。</p>
   </section>
+  <p class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 4v5q0 7-9 11-9-4-9-11V6z M8 12l3 3 5-6"/></svg>所有计算均在浏览器本地完成，无需上传文件。</p>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <p>© 2026 Analog Life · <a href="https://www.analog-life.com/">返回主站</a></p>
+    <p>© 2026 Analog Life · <a href="./sitemap.html">站点地图</a></p>
     <p class="beian">
       <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">鲁ICP备2022011627号-1</a>
       <span class="beian-sep">·</span>
-      <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=61010302000906" target="_blank" rel="noopener">陕公网安备61010302000906号</a>
+      <a href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=61010302000906" target="_blank" rel="noopener">陕公网安备61010302000906号</a>
     </p>
   </div>
 </footer>

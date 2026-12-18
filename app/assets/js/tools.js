@@ -14,20 +14,20 @@
     {
       slug: "s-parameter-viewer",
       icon: "i-sparameter",
-      name: "S 参数文件阅读器",
-      desc: "本地打开 Touchstone .sNp 文件，分析多端口与混合模曲线，支持缩放、标尺、标点和 SVG 导出。"
+      name: "S 参数阅读器",
+      desc: "打开 Touchstone 文件，比较多端口与混合模曲线，用标尺读取指定频率下的响应。"
     },
     {
       slug: "schematic",
       icon: "i-schematic",
       name: "Schematic Editor",
-      desc: "快速绘制模拟电路原理图：元件、导线、网络标签、注释与符号分析，中英双语。"
+      desc: "绘制层次原理图，推导小信号传递函数，导出 SPICE 或 Spectre 网表。"
     },
     {
       slug: "wavedrom",
       icon: "i-wave",
-      name: "WaveDrom 时序图绘制",
-      desc: "编写 WaveJSON，实时渲染数字电路时序图，支持导出 SVG / PNG，中英双语。"
+      name: "WaveDrom 时序图",
+      desc: "编写 WaveJSON，实时预览数字时序图，导出 SVG 或 PNG 图片。"
     }
   ];
 
@@ -40,23 +40,53 @@
     return;
   }
 
-  var frag = document.createDocumentFragment();
-  TOOLS.forEach(function (t) {
-    var a = document.createElement("a");
-    a.className = "card";
-    a.href = "./" + t.slug + "/";
-    a.innerHTML =
-      '<div class="card-head">' +
-        '<svg class="card-icon" aria-hidden="true"><use href="#' + t.icon + '"/></svg>' +
-        '<span class="card-name"></span>' +
-      "</div>" +
-      '<p class="card-desc"></p>' +
-      '<span class="card-go">打开工具' +
-        '<svg aria-hidden="true"><use href="#i-arrow"/></svg>' +
-      "</span>";
-    a.querySelector(".card-name").textContent = t.name;
-    a.querySelector(".card-desc").textContent = t.desc;
-    frag.appendChild(a);
+  // Prefer fewer rows, then the smallest unused space.
+  const count = TOOLS.length;
+  const rows = columns => Math.ceil(count / columns);
+  grid.style.setProperty("--wide", rows(4) * 4 <= rows(3) * 3 || rows(4) < rows(3) ? 4 : 3);
+  grid.style.setProperty("--medium", count === 4 ? 2 : 3);
+  grid.style.setProperty("--count", count);
+
+  for (const tool of TOOLS) {
+    const card = document.createElement("article");
+    card.className = "card";
+    const demo = "demo-" + tool.slug;
+    const symbol = document.getElementById(demo) ? demo : tool.icon;
+    card.innerHTML = `
+      <div class="card-art"><svg aria-hidden="true"><use href="#${symbol}"/></svg></div>
+      <h2>${tool.name}</h2>
+      <p>${tool.desc}</p>
+      <div class="card-actions">
+        <a href="./${tool.slug}/" aria-label="打开${tool.name}">打开工具 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="./${tool.slug}/manual.html" aria-label="${tool.name}使用手册"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>使用手册</a>
+      </div>`;
+    grid.append(card);
+  }
+
+  const wave = document.getElementById("wave-art");
+  // A shared Gaussian envelope keeps the phase-shifted traces quiet at both ends.
+  const width = wave.viewBox.baseVal.width;
+  const center = wave.viewBox.baseVal.height / 2;
+  const samples = Array.from({ length: 121 }, (_, index) => {
+    const u = index / 120;
+    return {
+      x: Math.round(width * u),
+      angle: 2 * Math.PI * 2.33 * u + 0.05,
+      envelope: Math.exp(-Math.pow((u - 0.6) / 0.33, 2))
+    };
   });
-  grid.appendChild(frag);
+  const layers = 21;
+  for (let i = 0; i <= layers; i++) {
+    const path = document.createElementNS(wave.namespaceURI, "path");
+    const t = i / layers;
+    const amplitude = 24 + 39 * t;
+    const phase = 1.8 * (1 - t);
+    const points = samples.map(({ x, angle, envelope }) => {
+      const y = center + amplitude * envelope * Math.sin(angle + phase);
+      return x + " " + y.toFixed(2);
+    });
+    path.setAttribute("d", "M" + points.join(" "));
+    path.setAttribute("opacity", i === layers ? 1 : 0.12 + 0.29 * t);
+    wave.append(path);
+  }
 })();

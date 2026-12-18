@@ -14,35 +14,29 @@ if (!location.pathname.endsWith("/") && !/\.[^/]*$/.test(location.pathname)) {
 }
 </script>
 <script src="./editor-preferences.js"></script>
-<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" data-site-favicon>
+<script src="../assets/js/favicon.js" defer></script>
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="modulepreload" crossorigin href="./assets/jointjs-CXOFuMno.js">
-<link rel="stylesheet" crossorigin href="./assets/editor-CvIf-F9m.css">
-<link rel="stylesheet" crossorigin href="./assets/style-BOiV29gy.css">
+<link rel="stylesheet" crossorigin href="./assets/editor-Cy62ArBu.css">
+<link rel="stylesheet" crossorigin href="./assets/style-DqeI7sXU.css">
 <link rel="stylesheet" href="./schematic.css">
-<script type="module" crossorigin src="./assets/editor-6SIhWUch.js"></script>
+<script type="module" crossorigin src="./assets/editor-BB7ROSmT.js"></script>
 </head>
-<body class="schematic-page app-page" data-schematic-version="1.0.1-beta">
+<body class="schematic-page app-page" data-schematic-version="1.1.1">
 <header class="schematic-site-heading" id="schematic-site-heading">
   <a class="back" href="../" lang="zh-CN">← 返回工具列表</a>
   <span class="header-divider" aria-hidden="true"></span>
   <h1 class="app-title">Schematic Editor</h1>
 </header>
 <div id="app"></div>
-<footer class="site-footer app-footer" lang="zh-CN">
-  <div class="wrap">
-    <p class="footer-credit">基于开源项目 <a href="https://github.com/KingsAnalog/GmKing-schematic-editor" target="_blank" rel="noopener">GmKing Schematic Editor</a>（MIT 许可）· 原作者 RarityBrown · 绘制内容仅保存在本浏览器，不会上传。</p>
-    <p class="footer-meta">
-      <span>© 2026 Analog Life</span>
-      <span class="beian-sep" aria-hidden="true">·</span>
-      <span class="beian">
-        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">鲁ICP备2022011627号-1</a>
-        <span class="beian-sep" aria-hidden="true">·</span>
-        <a href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=61010302000906" target="_blank" rel="noopener">陕公网安备61010302000906号</a>
-      </span>
-    </p>
+<footer class="tool-info">
+  <div>
+    <span class="tool-credit"><span lang="zh-CN">基于开源项目</span><span lang="en">Based on</span> <a href="https://github.com/KingsAnalog/GmKing-schematic-editor" target="_blank" rel="noopener">GmKing Schematic Editor</a><span lang="zh-CN">（MIT 许可）· 原作者 RarityBrown</span><span lang="en">(MIT) · By RarityBrown</span></span>
+    <span class="tool-privacy"><span lang="zh-CN">绘制内容仅保存在本浏览器，不会上传。</span><span lang="en">Drawings stay in this browser. No uploads.</span></span>
   </div>
 </footer>
+<script src="../assets/js/tool-footer.js"></script>
 <script type="module">
 const app = document.getElementById("app");
 const header = document.getElementById("schematic-site-heading");
@@ -50,7 +44,7 @@ const shell = app.querySelector("[data-schematic-shell]");
 if (shell) {
   const sidebar = shell.querySelector("[data-schematic-palette]");
   sidebar.querySelector(".schematic-sidebar-heading").remove();
-  shell.querySelector("[data-schematic-help]").href = "https://www.analog-life.com/tools/schematic/manual.html";
+  shell.querySelector("[data-schematic-help]").href = "./manual.html";
   const fallbackLanguage = document.documentElement.dataset.siteLanguageFallback;
   if (fallbackLanguage) {
     const languageSelect = shell.querySelector("[data-schematic-language-select]");

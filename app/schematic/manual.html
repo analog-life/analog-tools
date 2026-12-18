@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Schematic Editor 使用手册 · Analog Tools</title>
-<meta name="description" content="Schematic Editor 1.0.1-beta 使用手册，涵盖布线、图形、层次与总线、SPICE 和 Spectre 网表、符号分析、导出及本机 AI 协作。">
+<meta name="description" content="Schematic Editor 1.1.1 使用手册，涵盖布线、图形、层次与总线、SPICE 和 Spectre 网表、符号分析、导出及本机 AI 协作。">
 <script src="./editor-preferences.js"></script>
-<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" data-site-favicon>
+<script src="../assets/js/favicon.js" defer></script>
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="stylesheet" href="../assets/css/manual.css">
 </head>
@@ -42,250 +43,402 @@
 </header>
 
 <main class="manual-wrap wrap">
-  <article lang="zh-CN" data-manual-language="zh">
-    <header class="manual-hero">
-      <h1>Schematic Editor 使用手册</h1>
-      <p>适用于 1.0.1-beta。先跟着示例画一张 RC 低通，再查阅进入子图、生成网表和导出图片的具体操作。</p>
-    </header>
-    <nav class="manual-toc" aria-label="目录">
-      <a href="#draw">快速入门</a><a href="#interface">界面</a><a href="#parts">元件和图形</a>
-      <a href="#wires">布线和总线</a><a href="#keys">编辑与快捷键</a><a href="#notes">注释和公式</a>
-      <a href="#layers">图层</a><a href="#hierarchy">层次原理图</a><a href="#analysis">分析和网表</a>
-      <a href="#files">保存与导出</a><a href="#options">选项</a><a href="#agent">本机 AI 协作</a>
-    </nav>
+<article lang="zh-CN" data-manual-language="zh">
+        <header class="manual-hero">
+          <h1>Schematic Editor 使用说明</h1>
+          <p>适用于 1.1.1。先跟随一张一阶 RC 低通电路完成放置、布线、保存重开、扫频和网表导出，再按需查阅层级、工程文件、限制与问题排查。</p>
+        </header>
+        <nav class="manual-toc" aria-label="目录">
+          <a href="#quick-start">快速上手</a>
+          <a href="#interface">界面与画布</a>
+          <a href="#parts">器件、模板与属性</a>
+          <a href="#wires">布线、网络标签与总线</a>
+          <a href="#editing">编辑与快捷键</a>
+          <a href="#notes-layers">注释与图层</a>
+          <a href="#hierarchy">层次与子图</a>
+          <a href="#files">文件保存与导出</a>
+          <a href="#analysis">分析与网表</a>
+          <a href="#devices">代表性器件</a>
+          <a href="#troubleshooting">问题排查</a>
+          <a href="#options">选项</a>
+          <a href="#agent">本机 AI</a>
+        </nav>
+        <aside class="manual-note">
+          <strong>语言与主题。</strong>本页跟随编辑器的 Options。页首按钮写入与编辑器相同的浏览器本地 <code>at-lang</code> 和 <code>at-theme</code> 偏好，仅保存在当前浏览器。
+        </aside>
 
-    <section class="manual-section" id="draw">
-      <h2>快速入门</h2>
-      <ol>
-        <li>点击中间标签栏的 <strong>+</strong> 新建原理图。将鼠标移到画布，按 <kbd>I</kbd>，依次搜索并放置电压源、电阻、电容和 GND。选中元件后可在<strong>属性</strong>里设置数值。需要调整朝向时，选中元件并按 <kbd>R</kbd>。</li>
-        <li>按 <kbd>W</kbd> 接线。把电压源正端接到电阻一端，电阻另一端接到电容一端。电容另一端和电压源负端接到 GND。当预览吸附到目标引脚时，单击完成连线。</li>
-        <li>按 <kbd>L</kbd> 添加标签，把电压源正端所在网络标为 <code>VIN</code>，把电阻与电容之间的网络标为 <code>VOUT</code>。按 <kbd>F</kbd> 让整个电路适合画布。</li>
-        <li>打开右侧<strong>分析</strong>，将输入正端设为 <code>VIN</code>、输出正端设为 <code>VOUT</code>，两个负端都选接地网络，然后计算。也可切到<strong>网表</strong>查看 SPICE 或 Spectre 文本。</li>
-        <li>在标签栏选择<strong>导出</strong>，用原理图 JSON 保存可编辑备份，用 SVG 或 PNG 保存图片。</li>
-      </ol>
-    </section>
+        <section class="manual-section" id="quick-start">
+          <h2>快速上手：一阶 RC 低通</h2>
+          <ol>
+            <li>点击文档标签栏的 <strong>+</strong> 新建空白原理图。把鼠标移到画布，按 <kbd>I</kbd> 搜索并放置电压源 <code>V1</code>、电阻 <code>R1</code>、电容 <code>C1</code> 和 <code>GND</code>。选中元件后在<strong>属性</strong>中编辑数值，把 <code>R1</code> 设为 <code>1k</code>，<code>C1</code> 设为 <code>1n</code>。选中元件按 <kbd>R</kbd> 可旋转，按 <kbd>Esc</kbd> 退出放置。</li>
+            <li>按 <kbd>W</kbd> 进入布线。单击 <code>V1</code> 正端和 <code>R1</code> 一端，再连接 <code>R1</code> 另一端和 <code>C1</code> 一端。把剩余的电容端子和电压源负端接到 <code>GND</code>。终点吸附到引脚或已有导线时单击完成；悬空终点可双击或按 <kbd>Enter</kbd> 完成；按 <kbd>Esc</kbd> 取消当前布線。</li>
+            <li>按 <kbd>L</kbd>，输入 <code>VIN</code> 并确认，在 <code>V1</code> 与 <code>R1</code> 之间导线的吸附标记处点击放置；用同样方法把 <code>R1</code> 与 <code>C1</code> 之间标为 <code>VOUT</code>。网络标签严格区分大小写，相同名称才会连接。按 <kbd>F</kbd> 适合视图。</li>
+            <li>标签页会自动保存在当前浏览器。要保留显式备份，点击标签栏的<strong>导出</strong>动作，选择<strong>电路 JSON</strong> 下载。点击标签栏的<strong>导入</strong>动作并选择该文件，可在新标签页重新打开；<strong>从剪贴板粘贴电路 JSON</strong> 也能从文本打开。</li>
+            <li>打开右栏<strong>分析</strong>并选择<strong>普通</strong>。将<strong>激励</strong>设为 <code>V(V1)</code>。编辑器会使用该电压源的两个端子，并隐藏<strong>输入 +／−</strong>两行。将<strong>输出 +</strong> 设为 <code>VOUT</code>，<strong>输出 −</strong> 设为接地网络。计算 <strong>H(s)</strong>。展开<strong>频率扫描</strong>，默认范围为 100 Hz–100 MHz、512 个对数采样点，应得到低通响应；1 kΩ 与 1 nF 的转折频率约为 159 kHz。</li>
+            <li>切换到<strong>网表</strong>，选择 <strong>SPICE</strong> 或 <strong>Spectre</strong>，检查 RC 实例与诊断，再点击<strong>复制</strong>或<strong>下载</strong>。网表在浏览器内生成，图纸不会上传到网站服务器。</li>
+          </ol>
+          <aside class="manual-note">
+            <strong>示例应看到的结果。</strong>符号传递函数约为 <code>1/(1+sRC)</code>；频率曲线应在高频下降，1 kΩ 与 1 nF 的 −3 dB 转折约为 159 kHz。如果结果为空，先检查 <code>VIN</code>、<code>VOUT</code> 是否已附着在导线上、激励是否为 <code>V(V1)</code>、输出负端是否为接地网络。选择显式电压源后输入行会隐藏；若改用<strong>测试电压（两个网络）</strong>，则还需检查两个输入网络与输出负端。
+          </aside>
+        </section>
 
-    <section class="manual-section" id="interface">
-      <h2>界面与画布</h2>
-      <ul>
-        <li>左侧<strong>器件库</strong>用于找器件、模板和图形，<strong>属性</strong>用于修改当前选区，<strong>图层</strong>用于整理对象。拖动面板分隔线可调整宽度。</li>
-        <li>中间标签栏管理图纸和导入导出，工具栏提供绘图命令。画布下方显示当前操作提示。点击状态栏的 <strong>Log</strong> 可查看操作与错误消息。</li>
-        <li>右侧从<strong>层次、分析、网表</strong>三个标签切换。窄屏可用边缘把手展开面板。工具栏部分按钮可横向滚动。</li>
-        <li>滚轮或双指缩放，中键拖动画布平移，触屏可直接拖动画布。按 <kbd>F</kbd> 适合视图。演示模式可暂时隐藏画布网格及端子提示，便于检查图面。</li>
-      </ul>
-    </section>
+        <section class="manual-section" id="interface">
+          <h2>界面与画布</h2>
+          <ul>
+            <li>左栏包含<strong>器件库</strong>、<strong>属性</strong>、<strong>图层</strong>；文档标签栏和工具栏位于画布上方。右栏在<strong>层次</strong>、<strong>分析</strong>、<strong>网表</strong>之间切换。</li>
+            <li>工具栏的 <strong>Help</strong> 按钮会在新标签页打开本手册；本页左上角链接返回编辑器。拖动面板分隔线可调整宽度；窄屏使用边缘把手和抽屉。</li>
+            <li>状态栏显示当前工具提示；它的<strong>日志</strong>按钮（或 <kbd>Ctrl+Shift+L</kbd>）打开操作与错误消息。按 <kbd>F</kbd> 适合视图。滚轮或双指缩放，中键拖动或触摸拖动平移画布。</li>
+            <li><strong>演示模式</strong>会隐藏网格和端子提示等画布辅助显示，便于检查图面；它只影响显示，不改变电路、分析或网表。</li>
+          </ul>
+        </section>
 
-    <section class="manual-section" id="parts">
-      <h2>元件、模板与图形</h2>
-      <p>按 <kbd>I</kbd> 打开 Add Instance。左列选器件库，中列选条目，右列按名称、符号、属性顺序显示。可在放置前设定阻值、MOS 的 W/L 或器件模型。选 Templates 时，在右列逐个选择模板内部器件并编辑。点击<strong>放置</strong>或在搜索结果中按 <kbd>Enter</kbd>，再到画布确认位置。按 <kbd>Esc</kbd> 退出放置工具。</p>
-      <p>Shapes 中的图形也可从左侧器件库启动。用右列或放置后的属性面板设置线宽、颜色、线型、填充和箭头。图形作为绘图标记，电气连接用导线与元件引脚建立。</p>
-      <ul>
-        <li><strong>矩形</strong>用两个对角点定位，<strong>三角形</strong>按顺序点三个顶点。</li>
-        <li><strong>圆形</strong>先点圆心，移动指针查看半径预览，再点第二点确认。放置后拖上、下、左、右控制点可变为椭圆。</li>
-        <li><strong>多边形</strong>逐个点顶点。预览显示候选点与上一点及首点的连线。点击首点、按 <kbd>Enter</kbd> 或使用完成按钮闭合。</li>
-        <li><strong>折线</strong>逐点添加顶点，按 <kbd>Enter</kbd> 或双击结束。<strong>弧形</strong>先放两端，再放曲线经过的第三点。两类开放图形均可分别设置首尾箭头的样式和大小，例如实心 ASME。</li>
-      </ul>
-    </section>
+        <section class="manual-section" id="parts">
+          <h2>器件、模板与属性</h2>
+          <p>按 <kbd>I</kbd> 打开 Add Instance。可按器件库浏览或搜索，选择条目后在右侧查看符号和可编辑字段，再点击<strong>放置</strong>或按 <kbd>Enter</kbd>，最后在画布上点击。阻值、MOS 的 W/L 等参数可以在放置前设置；<kbd>Esc</kbd> 退出放置。已有对象在<strong>属性</strong>中修改，数值支持 <code>1k</code>、<code>2m</code>、<code>1p</code> 等工程后缀。</p>
+          <p>部分器件有可见性设置。<strong>短引脚</strong>会把电气接线点移近符号本体，并在保持连接的同时调整附近导线段；默认关闭，随器件保存。隐藏的可选引脚不会在画布显示，其在网表中的默认值见对应器件说明。</p>
+          <p><strong>Shapes</strong> 是绘图标注，不是电气器件。矩形用两个对角点，三角形用三个顶点；圆形先放圆心再点半径，放置后可分别拖动四条轴上手柄；多边形逐点添加，点击首点、按 <kbd>Enter</kbd> 或使用完成按钮闭合；折线逐点添加，按 <kbd>Enter</kbd> 或双击完成；弧形先点两端，再点曲线经过的第三点。开放图形可分别设置首尾箭头，描边、颜色、线形、填充和尺寸在属性中编辑。</p>
+          <p>模板同样从器件库放置，模板内部器件可在放置前查看和编辑；复制子图符号会创建同一子图的新实例。</p>
+        </section>
 
-    <section class="manual-section" id="wires">
-      <h2>布线、网络标签和总线</h2>
-      <p>用 <kbd>W</kbd> 绘普通导线，用 <kbd>Shift+W</kbd> 绘宽导线。点击引脚、已有导线或网格点开始。移动时关注吸附标记和路线预览，单击空白网格添加拐点。终点吸附到引脚或已有导线时单击完成，悬空终点可双击或按 <kbd>Enter</kbd> 完成。绘制中按 <kbd>Esc</kbd> 可取消。</p>
-      <p>用 <kbd>L</kbd> 输入网络名并确认，然后在导线或连接点的吸附位置点击放置。输入和放置阶段都可按 <kbd>Esc</kbd>。同一图页中，名称完全相同的网络标签会连接对应导线，即使它们在画面上分开。标签严格区分大小写，例如 <code>OUT</code> 和 <code>out</code> 是两个名称。</p>
-      <p>用 <code>OUT&lt;7:0&gt;</code> 表示 8 位总线。单独使用第 3 位时，可在一条独立导线上放置 <code>OUT&lt;3&gt;</code> 标签。子图端口也可以使用总线范围，父图接线时检查位宽和位序。交叉位置的圆点表示真实电气连接。跨线桥只改变未连接交叉的显示方式。</p>
-    </section>
+        <section class="manual-section" id="wires">
+          <h2>布线、网络标签与总线</h2>
+          <p>按 <kbd>W</kbd> 绘普通信号线，按 <kbd>Shift+W</kbd> 绘宽导线。点击引脚、已有导线或网格点开始，单击空白网格添加拐点。终点吸附到引脚或已有导线时单击完成；悬空终点双击或按 <kbd>Enter</kbd> 完成。预览会显示吸附点和路径。没有圆点的交叉不是电气连接；圆点和网表才决定实际连接。</p>
+          <p>按 <kbd>L</kbd>，输入严格区分大小写的网络名并确认，然后在导线或连接点的吸附位置点击放置。同一张图内名称相同的标签会连接各自的导线，即使它们在画面上分开。输入和放置阶段都可按 <kbd>Esc</kbd>。用 <code>OUT&lt;7:0&gt;</code> 表示 8 位总线；在一条独立导线上标 <code>OUT&lt;3&gt;</code> 可只取第 3 位。总线的位宽和位序会影响网表。Options 中的跨线桥只改变未连接交叉的显示。</p>
+          <p><strong>I</strong> 用于放置器件，<kbd>L</kbd> 用于在导线上放置网络标签，<kbd>P</kbd> 用于在子图内放置正式端口。不要用 <kbd>L</kbd> 创建层次端口，也不要把 <kbd>P</kbd> 当成普通网络标签。</p>
+        </section>
 
-    <section class="manual-section" id="keys">
-      <h2>选择、移动与快捷键</h2>
-      <p>单击选择对象，也可从空白画布拖出选框。已选对象时，启动移动或复制后点击目标位置，操作会结束。空选区时，启动命令后点选或框选对象，再点击目标位置。放下后仍可继续拾取下一组对象，按 <kbd>Esc</kbd> 退出。</p>
-      <table>
-        <thead><tr><th scope="col">快捷键</th><th scope="col">操作</th></tr></thead>
-        <tbody>
-          <tr><td><kbd>Q</kbd></td><td>选中单个元件后打开属性窗口。修改随输入确认保存，可撤销。</td></tr>
-          <tr><td><kbd>M</kbd> / <kbd>Shift+M</kbd></td><td>保持连接移动 / 仅移动所选对象，未选导线留在原处。</td></tr>
-          <tr><td><kbd>C</kbd></td><td>复制点选或框选对象。复制子图符号会创建同一子图的新实例。</td></tr>
-          <tr><td><kbd>R</kbd></td><td>已选器件就地旋转 90°。空选区时先点器件，再点击放置位置，可连续操作。</td></tr>
-          <tr><td><kbd>Ctrl+R</kbd> / <kbd>Shift+R</kbd></td><td>分别执行 Mirror X / Mirror Y。</td></tr>
-          <tr><td><kbd>Delete</kbd> / <kbd>Shift+Delete</kbd></td><td>删除 / 切换器件或导线的临时删除状态。空选区时可拾取目标，临时删除可再次切换恢复。</td></tr>
-          <tr><td><kbd>U</kbd> / <kbd>Shift+U</kbd></td><td>撤销 / 重做。也可使用 <kbd>Ctrl/Cmd+Z</kbd> 与 <kbd>Ctrl/Cmd+Shift+Z</kbd>。</td></tr>
-          <tr><td><kbd>O</kbd></td><td>打开选项。</td></tr>
-          <tr><td><kbd>F</kbd> / <kbd>Esc</kbd></td><td>适合视图 / 退出当前工具或关闭弹窗。</td></tr>
-        </tbody>
-      </table>
-    </section>
+        <section class="manual-section" id="editing">
+          <h2>编辑与快捷键</h2>
+          <p>单击对象可选择，从空白画布拖出选框可选择一组对象。已有选区时，启动移动或复制后下一次点击会放置并结束；选区为空时先点选或框选对象，再点击目标位置，可连续操作直到按 <kbd>Esc</kbd>。Delete 会从电路删除对象；临时删除（Shift+Delete）用于把器件或导线临时排除出当前电路，并可再次切换恢复。</p>
+          <div class="manual-table-wrap">
+            <table>
+              <thead><tr><th scope="col">快捷键</th><th scope="col">操作</th></tr></thead>
+              <tbody>
+                <tr><td><kbd>I</kbd></td><td>打开 Add Instance，搜索器件或图形。</td></tr>
+                <tr><td><kbd>W</kbd> / <kbd>Shift+W</kbd></td><td>信号导线 / 宽导线。</td></tr>
+                <tr><td><kbd>L</kbd></td><td>在导线或连接点放置网络标签。</td></tr>
+                <tr><td><kbd>P</kbd></td><td>在子图纸内添加正式 Sheet Port。</td></tr>
+                <tr><td><kbd>Shift+N</kbd></td><td>创建文字注释，可选 TeX 公式。</td></tr>
+                <tr><td><kbd>Q</kbd></td><td>为单个选中器件打开属性窗口。</td></tr>
+                <tr><td><kbd>M</kbd> / <kbd>Shift+M</kbd></td><td>保持连接移动 / 只移动对象。</td></tr>
+                <tr><td><kbd>C</kbd></td><td>复制对象或开始复制放置。</td></tr>
+                <tr><td><kbd>R</kbd></td><td>旋转 90°；空选区时先选器件，再旋转放置。</td></tr>
+                <tr><td><kbd>Ctrl+R</kbd> / <kbd>Shift+R</kbd></td><td>沿 X / 沿 Y 镜像。</td></tr>
+                <tr><td><kbd>Delete</kbd> / <kbd>Shift+Delete</kbd></td><td>删除 / 切换器件或导线的临时删除状态。</td></tr>
+                <tr><td><kbd>U</kbd> / <kbd>Shift+U</kbd></td><td>撤销 / 重做。也可用 <kbd>Ctrl/Cmd+Z</kbd>、<kbd>Ctrl/Cmd+Shift+Z</kbd>、<kbd>Ctrl/Cmd+Y</kbd>。</td></tr>
+                <tr><td><kbd>E</kbd> / <kbd>Ctrl+E</kbd></td><td>点选子图实例进入 / 返回父图。</td></tr>
+                <tr><td><kbd>O</kbd></td><td>打开选项。</td></tr>
+                <tr><td><kbd>F</kbd> / <kbd>Esc</kbd></td><td>适合视图 / 取消当前工具或关闭弹窗。</td></tr>
+                <tr><td>方向键</td><td>平移画布。</td></tr>
+                <tr><td><kbd>Ctrl+Shift+L</kbd></td><td>打开或关闭操作日志。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-    <section class="manual-section" id="notes">
-      <h2>注释与 TeX 公式</h2>
-      <p>按 <kbd>Shift+N</kbd>，输入文本并设定字号和定位点，默认使用左下角。可在九个定位点中选择，放置、移动和复制时按该点吸附。按 <kbd>Shift+Enter</kbd> 输入换行，<kbd>Enter</kbd> 确认后到画布放置。选中注释后，在<strong>属性</strong>中修改文本、定位点、字体、颜色、大小、填充和不透明度。</p>
-      <p>一条注释可以混写中文、英文和 TeX，例如 <code>截止频率 Cutoff \(f_c = \frac{1}{2\pi RC}\)</code>。用 <code>\(…\)</code> 排版行内公式，用 <code>\[…\]</code> 单独排一行。SVG 和 PNG 导出会保留排版后的公式。</p>
-    </section>
+        <section class="manual-section" id="notes-layers">
+          <h2>注释、图层与可见性</h2>
+          <p>按 <kbd>Shift+N</kbd> 输入注释，选择字号和九个定位点之一（默认左下角），按 <kbd>Enter</kbd> 确认，再在画布吸附点放置。<kbd>Shift+Enter</kbd> 可换行。用 <code>\(…\)</code> 插入行内 TeX，用 <code>\[…\]</code> 单独显示公式。已放置的注释在属性里修改文本、定位点、字体、颜色和填充；SVG/PNG 导出保留公式排版。需要公式时 MathJax 以本地文件按需加载。</p>
+          <p>在<strong>图层</strong>面板新增、重命名、调整顺序、隐藏或锁定图层。选好活动图层再绘制，或选中对象后在<strong>属性 → 图层</strong>改派。展开图层可看到其对象，调整单个对象的可见性和层内顺序。隐藏只改变显示，连接、分析和网表仍按电路内容计算；临时删除才是把器件或导线暂时排除出电路的命令。导出对话框中的<strong>在图像中包含隐藏对象</strong>只影响 SVG/PNG 图像。</p>
+        </section>
 
-    <section class="manual-section" id="layers">
-      <h2>图层、可见性和对象顺序</h2>
-      <p>在<strong>图层</strong>面板新增、命名、调整顺序和锁定图层。选好当前图层再绘制，或选中已有对象，在<strong>属性 → 图层</strong>改派。展开图层可查看其对象，并调整对象的可见性和层内显示顺序。</p>
-      <p>隐藏图层或对象用于整理视图，电路连接和网表仍按原理图内容计算。对器件或导线使用临时删除命令可以暂时将其排除出电路。需要把隐藏内容也放进图片时，在导出对话框勾选<strong>将隐藏对象包含在图像中</strong>。</p>
-    </section>
+        <section class="manual-section" id="hierarchy">
+          <h2>层次与自定义子图</h2>
+          <ol>
+            <li>打开右栏<strong>层次</strong>，新建或重命名子图。按 <kbd>P</kbd> 打开端口对话框，填写区分大小写的名称，选择 Supply、Ground、Input、Output、InOut 或 Passive，并指定生成符号所在边。放置端口后在子图内接线。</li>
+            <li>回到父图，从<strong>器件库 → 层次</strong>或该子图的<strong>Place</strong>动作放置自动生成的符号，再把父图导线接到方框端子。同一子图可以放置多个实例。按 <kbd>E</kbd> 后点击实例进入子图，按 <kbd>Ctrl+E</kbd> 返回调用者。</li>
+            <li>层次面板显示当前路径、包含的子图、端口和引用。端口列表的上下移动决定网表端口顺序。端口改名会更新符号和网表并保留连接；改边或删除端口时，父图原有导线留在原处，悬空线头需要手动重接。</li>
+          </ol>
+          <p>端口名支持标量、单比特 <code>OUT&lt;3&gt;</code> 和范围 <code>OUT&lt;7:0&gt;</code>；父图连接同宽、同序总线。Supply 和 Ground 是端口类型，需要跨图页共享的网络在<strong>Global nets</strong>声明。导出<strong>项目 JSON</strong> 可保存全部子图、端口定义和实例引用；<strong>电路 JSON</strong> 只保存当前图页。</p>
+        </section>
 
-    <section class="manual-section" id="hierarchy">
-      <h2>创建并调用子图</h2>
-      <ol>
-        <li>打开<strong>层次</strong>，新建图页并命名。按 <kbd>P</kbd> 添加端口，填写区分大小写的名称，选择 Supply、Ground、Input、Output、InOut 或 Passive，并指定符号的上、下、左、右边。放置后将端口接入子图。</li>
-        <li>返回父图，通过<strong>器件库 → 层次</strong>或层次面板的 <strong>Place</strong> 放置自动生成的符号。将父图导线接到方框端子。一个子图可被多个实例引用。</li>
-        <li>按 <kbd>E</kbd> 后点击实例进入其子图，按 <kbd>Ctrl+E</kbd> 返回上一层。层次面包屑显示当前路径，<strong>Include cells</strong> 列出内部实例，<strong>Show callers</strong> 列出引用该图页的位置。</li>
-      </ol>
-      <p><strong>Pin list</strong> 的排序决定网表端口顺序，换边只调整符号显示位置。端口改名会更新符号和网表并保留连接。换边或删除端口后，父图导线留在原位，出现悬空的线头需要手动重接。Supply 和 Ground 是端口类型，需要跨图页共享的网络在<strong>Global nets</strong>中声明。</p>
-    </section>
+        <section class="manual-section" id="files">
+          <h2>文件保存与导出</h2>
+          <ul>
+            <li>文档标签页保存在当前浏览器的 localStorage 中，不上传，也不会自动出现在另一个浏览器或清理站点数据之后。</li>
+            <li>点击标签栏的<strong>导入</strong>图标选择 JSON 文件，或用<strong>从剪贴板粘贴电路 JSON</strong>打开文本；两者都会在新标签页打开。标签栏的复制动作复制当前标签页 JSON，层次项目会包含全部图页。</li>
+            <li>点击标签栏的<strong>导出</strong>会打开对话框，包含<strong>电路 JSON</strong>、<strong>项目 JSON</strong>、<strong>SVG</strong> 和 <strong>PNG</strong>。图像导出的<strong>在图像中包含隐藏对象</strong>只作用于 SVG/PNG。选中对象后也可从右键菜单将选区复制为 SVG 或 PNG。</li>
+            <li>含子图或端口的工程请用<strong>项目 JSON</strong>；单个图页或可独立打开的备份用<strong>电路 JSON</strong>。两类文件都可以通过导入控制重新打开。</li>
+            <li>如果状态栏提示保存失败，先使用<strong>重试保存</strong>；如果另一个窗口修改了同一文档，先导出当前版本再重新打开保存版本。完成导出是跨设备转移的可靠备份。</li>
+          </ul>
+        </section>
 
-    <section class="manual-section" id="analysis">
-      <h2>符号分析与网表</h2>
-      <p><strong>分析</strong>面板提供传递函数 <code>H(s)</code>、输入阻抗 <code>Zin(s)</code> 和输出阻抗 <code>Zout(s)</code>。分别为输入和输出选择正负端网络，也可用拾取工具在画布选网。计算使用图纸上的连接和器件参数。结果为空时，先检查端口选择、接地和分析诊断。</p>
-      <p><strong>网表</strong>面板生成 SPICE 或 Spectre 文本，包含当前电路及其层次定义。先在<strong>选项 → 工艺</strong>选择工艺，再按需到对应器件的<strong>属性 → 器件模型</strong>设定模型。使用自定义工艺时可输入模型名，留空采用工艺默认值。</p>
-      <p>生成后可复制或下载。存在错误诊断时仍可生成和导出，建议先检查诊断并处理悬空端口、重复名称或缺失参数。点击可定位的诊断可返回对应对象。符号分析和网表生成均在浏览器运行，网表可带到外部仿真器使用。</p>
-    </section>
+        <section class="manual-section" id="analysis">
+          <h2>分析与网表</h2>
+          <p><strong>分析</strong>面板有三种模式，请按问题选择；不要用差分或环路结果代替普通单端传递函数。</p>
+          <div class="manual-table-wrap">
+            <table>
+              <thead><tr><th scope="col">模式</th><th scope="col">适用场景</th><th scope="col">主要输入和结果</th></tr></thead>
+              <tbody>
+                <tr><td><strong>普通</strong></td><td>单端传递函数、输入/输出阻抗。</td><td>选独立源或双网络测试电压；选输入/输出网络或电流观测。计算 <strong>H(s)</strong>、<strong>Zin(s)</strong>、<strong>Zout(s)</strong>。</td></tr>
+                <tr><td><strong>差分</strong></td><td>差模/共模增益、CMRR 与器件匹配。</td><td>选两个输出网和两个输入网、两只电压源或两只电流源。结果显示差模增益、共模增益和 CMRR。</td></tr>
+                <tr><td><strong>环路</strong></td><td>反馈环路回返比。</td><td>选串联电流探针（或差分电流探针及其激励模式），按 <code>1 + T = 0</code> 约定计算 <strong>T(s)</strong>。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>普通模式中，支路电流以 <code>p→n</code> 为正，晶体管端子电流以流入器件为正。差分模式中，两只电压源的 <code>n</code> 端接同一参考、<code>p</code> 端接不同输入；两只电流源的 <code>p</code> 端接同一参考、<code>n</code> 端接不同输入。差模求解在所选两端施加 +0.5 和 −0.5，共模求解两侧均施加 +1；CMRR 比较两种驱动下的输出电压差。编辑器按电气对应关系匹配未指定的小信号参数，并提示发现的失配。</p>
+          <p>环路测量时把探针串联在反馈路径中，保留探针周围电路并将独立信号源的交流激励置零。差分电流探针可选差模或共模激励；存在模式耦合时，当前结果是所选模式的投影，面板会提示。</p>
+          <p>展开<strong>小信号模型</strong>，按器件设置待分析工作点的小信号参数：数值留空保留符号，输入 <code>2m</code>、<code>1p</code> 等工程值可设为数值；给对应器件填同一符号表示匹配。MOS 默认开启 <code>gm</code> 和 <code>ro</code>，其余支路可单独启用。模型设置随当前浏览器工作区保存。</p>
+          <p>展开<strong>频率扫描</strong>，设置起始/终止频率（Hz）、对数采样点数（2–8192，默认 512）和可选参数赋值。每行按 <code>NAME=value</code> 输入一项 SI 数值，例如 <code>RL=10k</code>、<code>CL=1n</code>。普通和差分模式在计算传递函数时使用该扫描范围；环路模式需勾选<strong>计算 T(s) 时同时扫频</strong>。结果给出 dB 幅值、相位和频率响应曲线；环路扫频还会列出 0 dB 交越及相位裕度、负实轴交越及增益裕度，并提示缺参数、传递函数为零或多次交越。</p>
+          <p>分析结果会显示 DC 增益、可确定的零极点、展开式和高频渐近式。<code>H(s)</code> 与阻抗使用符号电路计算。精确延时要把<strong>Padé 阶数</strong>保持为 off，使用<strong>频率扫描</strong>设置起始频率、终止频率和点数；延时使用符号时，在扫频参数区为它赋值，例如 <code>T=1n</code>。计算 <strong>H(s)</strong> 后读取各扫描频点的精确幅值和相位；<code>T=1n</code>、<code>250M</code> 至 <code>1G</code>、2 点时应得到单位幅值和 −90°／−360° 相位。延时处于反馈或并联网络内部时使用 Padé 近似。符号分析保留 <code>E</code>、<code>e</code>、<code>pi</code>、<code>i</code>、<code>Infinity</code> 和 <code>NaN</code>，冲突时请改参数名，例如把 <code>E</code> 改为 <code>E1</code>。</p>
+          <p><strong>网表</strong>面板为当前图页生成一个子电路（层级项目会生成层级定义），支持 SPICE 或 Spectre，并提供行号、复制和下载。诊断与文本同时显示，错误和警告不阻止生成、复制或下载；点击可定位的诊断会选中对应对象。使用前请检查悬空引脚、重复位号、缺失模型/参数、总线宽度和不支持的配置。</p>
+          <p>RC 示例的 SPICE 结构主体与下列内容类似；端口标签、数值/符号参数和参数行以实际图纸及属性设置为准。</p>
+          <pre><code>* analog-tools structural netlist
+.subckt schematic VIN VOUT GND
+  V1 VIN GND DC 1
+  R1 VIN VOUT 1k
+  C1 VOUT GND 1n
+.ends schematic</code></pre>
+          <p><strong>选项 → 工艺</strong>决定器件<strong>属性 → 器件模型</strong>列表中出现哪些工艺模型名称；各工艺仍沿用通用默认模型名称（<code>NMOS</code>、<code>PMOS</code>、<code>NPN</code>、<code>PNP</code>、<code>PDIODE</code>、<code>NDIODE</code>），只切换工艺不会把默认值替换为晶圆厂模型。要使用 PDK 模型，必须在器件属性中显式选择（自定义工艺可直接输入外部模型名）。器件保留通用默认名称时，导出会包含编辑器自带的通用模型定义（适用于 5 V 示例，不是晶圆厂工艺模型）；选择 SKY130、GF180MCU、IHP SG13G2 的模型或输入自定义模型名时，只导出模型名，需由测试台或 PDK 提供。R/C/L 默认导出原生器件，也可在属性中指定模型。编辑器不会搜索本机 PDK。</p>
+        </section>
 
-    <section class="manual-section" id="files">
-      <h2>保存、导入与导出</h2>
-      <p>工作区和图纸自动保存在当前浏览器。标签栏上的导入和粘贴 JSON 都会在新标签打开文档。需要跨设备保存时，导出文件作为备份。浏览器清理网站数据会清除本地工作区。</p>
-      <ul>
-        <li><strong>原理图 JSON</strong>用于保存当前图页。含子图的工程请选择<strong>项目 JSON</strong>以保存所有图页、端口和层次引用。</li>
-        <li><strong>SVG</strong>便于矢量编辑和缩放，<strong>PNG</strong>适合直接分享。两者都按当前注释排版导出。选中对象后可从右键菜单复制选区。</li>
-        <li>如果状态栏提示存储失败，先使用<strong>重试保存</strong>。遇到另一个窗口改动同一图纸时，可先导出本窗口的版本，再重新打开保存版本。</li>
-      </ul>
-    </section>
+        <section class="manual-section" id="devices">
+          <h2>代表性器件与使用限制</h2>
+          <h3>运算放大器与 OTA</h3>
+          <ul>
+            <li><code>opAmp</code> 和 <code>diffAmp</code> 的数值增益以 dB 显示，输入 dB 会存储对应的线性增益；负值数值增益会显示 <strong>Gain (inverting)</strong>，符号增益保持符号形式。<code>ota</code> 和 <code>diffOta</code> 使用原生增益单位，并默认理想电流输出。</li>
+            <li>可选模型字段留空时保留理想模型。主极点选择处只设置 <strong>GBW</strong> 或 <strong>主极点频率</strong> 之一；次极点可设频率或 R/C 对（Off、频率、RC）。输出电容可与输出阻抗共同占据次极点槽位；每个放大器最多两个极点。</li>
+            <li><strong>压摆率</strong>需要主极点；<strong>输出摆幅余量</strong>需要已连接的供电轨。隐藏的 <code>vdd/vss</code> 在导出时默认 VDD 和地；需要显式供电时显示并接线。差分器件在相应位置使用 VCM 共模参考/控制。分析面板可覆盖线性设置进行研究。</li>
+          </ul>
+          <h3>ADC 与 DAC</h3>
+          <ul>
+            <li><strong>Bits</strong> 为 1–32 的正整数，默认 8。并行总线引脚会随该值显示 <code>D&lt;width-1:0&gt;</code> 名称。在导线上放置同宽总线标签，例如 <code>DATA&lt;7:0&gt;</code>；需要单个位时另画导线并标 <code>DATA&lt;3&gt;</code>。网表按书写位序展开总线，并报告位宽不匹配。</li>
+            <li><strong>Reference low</strong> 默认 0，<strong>Reference high</strong> 默认 VDD。高端可用 VDD，低端不接受 VDD；数值高低参考须满足高端大于低端，符号参考允许。</li>
+            <li><strong>Clock</strong> 可为 Off、Rising 或 Falling；设置时钟后当前符号底部出现时钟引脚（ADC 在右侧，DAC 在左侧）。<code>td</code>、<code>trise</code>、<code>tfall</code> 设置生成行为模型的时序。</li>
+            <li><code>vdd</code> 与 <code>vss</code> 默认隐藏，网表此时使用 <code>VDD</code> 和 <code>0</code>。需要显式电源轨时在属性中打开可见性并接线。当前符号把电源脚画在主框上方/下方中央，并带有到主框的连线；转换器本身是二端核心加可选时钟和供电脚。</li>
+          </ul>
+          <h3>其他常用功能块</h3>
+          <p>积分器的<strong>泄漏极点</strong>默认 0 Hz，给出理想 <code>K/s</code> 原点极点；需要直流或交流工作点时设置有限泄漏极点。理想积分器的瞬态仿真需要在测试台显式设置状态初值和启动条件，奇异 <code>.op</code> 的回退电压不是有效工作点。逻辑门用 <code>td</code> 表示 50% 传播延时，<code>trise</code>/<code>tfall</code> 表示 10–90% 边沿；限幅器的 <strong>Levels</strong> 是判决阈值数量，产生 Levels+1 个输出电平，输入恰等于阈值时进入较高一档。</p>
+        </section>
 
-    <section class="manual-section" id="options">
-      <h2>选项与显示习惯</h2>
-      <ul>
-        <li>按 <kbd>O</kbd> 或点击齿轮打开选项。<strong>Language</strong>切换英文和简体中文。<strong>颜色模式</strong>可跟随系统或固定为亮色、暗色。偏好保存在本浏览器。</li>
-        <li><strong>默认文字字体</strong>应用于本图纸的注释和网络标签。在单个对象的属性中可覆盖字体，或恢复文档默认值。</li>
-        <li><strong>工艺</strong>决定网表默认模型。<strong>符号模板</strong>调整器件符号的绘制样式。</li>
-        <li><strong>导线交叉</strong>可显示直线交叉或跨线桥。<strong>导线角度</strong>可选正交、45 度或自由。45 度模式允许水平、垂直和 45° 线段。</li>
-      </ul>
-    </section>
+        <section class="manual-section" id="troubleshooting">
+          <h2>问题排查</h2>
+          <div class="manual-table-wrap">
+            <table>
+              <thead><tr><th scope="col">现象</th><th scope="col">可能原因与处理</th></tr></thead>
+              <tbody>
+                <tr><td>网表提示引脚悬空</td><td>导线没有真正吸附到引脚，或标签在孤立导线上。让布线终点直接落在引脚；把网络标签放在已连接导线上。单引脚网络是警告，真正断开的引脚是错误。</td></tr>
+                <tr><td>ADC/DAC 总线没有接上</td><td>导线标签位宽与 Bits 不同，或把单比特标签直接放在总线主干。使用同宽标签（例如 <code>DATA&lt;7:0&gt;</code>），单比特另画一根导线标 <code>DATA&lt;3&gt;</code>，并核对位序。</td></tr>
+                <tr><td>扫频提示缺少参数</td><td>结果中仍有符号参数。按结果中显示的准确名称逐行填写 <code>NAME=value</code> SI 赋值，或在器件小信号字段中输入数值；对应器件填同一符号表示匹配。</td></tr>
+                <tr><td>模型或参数缺失</td><td>使用 foundry/自定义模型时，先在工艺中选择候选列表，再在器件属性中显式选择或输入模型；只改工艺会沿用通用默认名称。MOS 需要 W/L（或在允许处采用符号默认）；二极管需要 W/L/M。缺失模型不会被自动替换为猜测的 PDK 模型。</td></tr>
+                <tr><td>旧文件无法导入</td><td>本内测版按当前格式读写和校验。旧接线/连接数据（包括旧版放大器供电线位置）可能以无效连接/端点或 <code>same grid position</code> 消息拒绝，而不是自动迁移。请打开当前版本保存的备份或重建旧电路；不要手动改 JSON，除非遵循当前 codec。重建后重新导出新的 JSON 副本。</td></tr>
+                <tr><td>分析没有结果或失败</td><td>检查所选网络/源/探针、接地、参数名和面板诊断。电压源可能短接差分电流输入；环路探针必须在回路中串联且两端都接好。计算中可点<strong>停止</strong>。理想积分器的奇异直流矩阵属于预期行为，可加泄漏极点或测试台条件。</td></tr>
+                <tr><td>工作区没有保存</td><td>点击<strong>重试保存</strong>。存储配额、隐私模式或另一个窗口编辑同一文档都可能阻止最新保存。清理站点数据或换设备前先导出 JSON 备份。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-    <section class="manual-section" id="agent">
-      <h2>本机 AI 协作</h2>
-      <p>在编辑器打开 <strong>AI → 交给 AI 修改 → 复制文本</strong>，把提示词交给具有终端和进程权限的本机 Agent。连接器未运行时，提示词会引导 Agent 从当前站点下载带版本号的连接器，核对公布的 SHA-256，再用 Node.js 22.13 或更高版本直接启动；无需下载源码、执行 <code>npm install</code> 或构建。远程或隔离环境中的 Agent 无法在你的电脑上启动连接器，此时需自行从 <a href="https://github.com/analog-life/GmKing-schematic-editor/tree/1.0.1-beta" target="_blank" rel="noopener">1.0.1-beta 源码</a>目录运行 <code>npm run agent:connector</code>。若浏览器询问本地网络权限，允许当前页面访问本机连接器。配对码15 分钟内可使用一次，连接后会话最长两小时。</p>
-      <p>AI 弹窗的状态区上方有分割线，“当前状态：”后的文案会随人工编辑、等待配对、已连接、暂停和离线状态更新。Agent 通过本机连接器读取结构化图纸和修订号。一次提交对应一次可撤销事务。手工修改后，基于旧修订号的写入会被拒绝，Agent 需要重新读取。绿色提示表示已连接，琥珀色提示表示暂停或离线。使用暂停、取消连接或收回编辑权管理会话。图纸仅经本机连接器在页面和 Agent 之间传递，不会上传到网站服务器。</p>
-    </section>
-  </article>
+        <section class="manual-section" id="options">
+          <h2>选项与显示习惯</h2>
+          <p>按 <kbd>O</kbd> 或点击齿轮打开选项。<strong>Language</strong> 切换英文和简体中文；<strong>颜色模式</strong>跟随系统或固定亮色/暗色。本手册页首按钮写入相同的浏览器本地偏好，且仅保存于当前浏览器。<strong>导线交叉</strong>可选择直线交叉或跨线桥；真正的连接点仍以圆点表示。<strong>线端与拐角</strong>选择圆形或方形；<strong>连接点大小</strong>可选小、中、大；<strong>导线角度</strong>可选正交、45 度或自由。</p>
+          <p><strong>默认文字字体</strong>作用于当前图纸的注释和网络标签；选中单个对象后可在<strong>属性 → 字体</strong>覆盖或恢复文档默认值，该设置随 JSON 保存并用于图像导出。<strong>工艺</strong>选择<strong>属性 → 器件模型</strong>中提供的工艺模型列表；各工艺仍使用通用默认模型名称，直到你在器件上显式选择或输入模型。<strong>符号模板</strong>不是独立 Options 字段；可用的符号变体在对应器件的属性中选择。</p>
+        </section>
 
-  <article lang="en" data-manual-language="en">
-    <header class="manual-hero">
-      <h1>Schematic Editor Help</h1>
-      <p>For 1.0.1-beta. Draw an RC low-pass circuit, then use this guide to wire buses, organize sheets, and export your work.</p>
-    </header>
-    <nav class="manual-toc" aria-label="Contents">
-      <a href="#en-draw">Quick start</a><a href="#en-interface">Workspace</a><a href="#en-parts">Parts and shapes</a>
-      <a href="#en-wires">Wires and buses</a><a href="#en-keys">Editing</a><a href="#en-notes">Notes</a>
-      <a href="#en-layers">Layers</a><a href="#en-hierarchy">Hierarchy</a><a href="#en-analysis">Analysis and netlists</a>
-      <a href="#en-files">Files</a><a href="#en-options">Options</a><a href="#en-agent">Local AI</a>
-    </nav>
+        <section class="manual-section" id="agent">
+          <h2>本机 AI 协作</h2>
+          <p>选择 <strong>AI → 交给 AI 修改 → 复制文本</strong>，将提示词粘贴给具有终端和进程权限的本机 Agent。连接器未运行时，提示词会引导 Agent 从当前站点下载带版本号的连接器，核对公布的 SHA-256，再用 Node.js 22.13 或更高版本直接启动；无需下载源码、执行 <code>npm install</code> 或构建。远程或隔离环境中的 Agent 无法在你的电脑上启动连接器，此时需自行在 Schematic Editor 源码目录运行 <code>npm run agent:connector</code>。若浏览器询问，请允许本地网络访问。配对码 15 分钟内可以使用一次，配对成功后会话最长持续两小时。</p>
+          <p>弹窗的<strong>当前状态</strong>会随人工编辑、等待配对、已连接、暂停和离线状态更新。AI 事务按最新项目修订号提交，与手工操作使用同一个撤销历史。<strong>暂停连接</strong>暂停 AI 访问；<strong>取消连接</strong>和<strong>收回编辑权</strong>都会撤销会话。连接器只监听本机，图纸不会上传到网站服务器。</p>
+        </section>
+      </article>
+<article lang="en" data-manual-language="en">
+        <header class="manual-hero">
+          <h1>Schematic Editor Help</h1>
+          <p>For 1.1.1. Build one RC low-pass circuit, save and reopen it, inspect its frequency response, and export SPICE or Spectre. Later sections cover hierarchy, project files, device limits, and troubleshooting.</p>
+        </header>
+        <nav class="manual-toc" aria-label="Contents">
+          <a href="#en-quick-start">Quick start</a>
+          <a href="#en-interface">Workspace</a>
+          <a href="#en-parts">Parts and properties</a>
+          <a href="#en-wires">Wires and labels</a>
+          <a href="#en-editing">Editing and shortcuts</a>
+          <a href="#en-notes-layers">Notes and layers</a>
+          <a href="#en-hierarchy">Hierarchy</a>
+          <a href="#en-files">Files and export</a>
+          <a href="#en-analysis">Analysis and netlists</a>
+          <a href="#en-devices">Representative parts</a>
+          <a href="#en-troubleshooting">Troubleshooting</a>
+          <a href="#en-options">Options</a>
+          <a href="#en-agent">Local AI</a>
+        </nav>
+        <aside class="manual-note">
+          <strong>Language and theme.</strong> This page follows the editor's Options. The controls in the top bar write the same browser-local <code>at-lang</code> and <code>at-theme</code> preferences used by the editor. Only this browser stores them.
+        </aside>
 
-    <section class="manual-section" id="en-draw">
-      <h2>Quick start</h2>
-      <ol>
-        <li>Click <strong>+</strong> in the document tab strip. With the pointer over the canvas, press <kbd>I</kbd> and place a voltage source, a resistor, a capacitor and GND. Select each part to set its values in <strong>Properties</strong>. Press <kbd>R</kbd> with a part selected to adjust its orientation.</li>
-        <li>Press <kbd>W</kbd> and wire the source positive terminal to the resistor, then the resistor to the capacitor. Connect the source negative terminal and the capacitor's other terminal to GND. Click the snapped destination pin once to finish each wire.</li>
-        <li>Press <kbd>L</kbd> to label the source net <code>VIN</code> and the resistor-capacitor junction <code>VOUT</code>. Press <kbd>F</kbd> to fit the circuit.</li>
-        <li>In <strong>Analysis</strong>, select <code>VIN</code> and <code>VOUT</code> as the positive input and output, and ground as both negative terminals. Compute the result or open <strong>Netlist</strong> for SPICE and Spectre text.</li>
-        <li>Use <strong>Export</strong> in the tab strip. Schematic JSON gives you an editable backup, while SVG and PNG give you images.</li>
-      </ol>
-    </section>
+        <section class="manual-section" id="en-quick-start">
+          <h2>Quick start: an RC low-pass</h2>
+          <ol>
+            <li>Click <strong>+</strong> in the document tab strip to start a blank schematic. Move the pointer over the canvas and press <kbd>I</kbd>. Search for and place a voltage source <code>V1</code>, resistor <code>R1</code>, capacitor <code>C1</code>, and <code>GND</code>. Select a part to edit its values in <strong>Properties</strong>; set <code>R1</code> to <code>1k</code> and <code>C1</code> to <code>1n</code>. Press <kbd>R</kbd> to rotate a selected part, and <kbd>Esc</kbd> to leave placement.</li>
+            <li>Press <kbd>W</kbd> for a wire. Click the positive terminal of <code>V1</code> and one end of <code>R1</code>, then connect the other end of <code>R1</code> to <code>C1</code>. Connect the remaining capacitor terminal and the negative source terminal to <code>GND</code>. A single click finishes on a snapped pin or wire. Double-click or press <kbd>Enter</kbd> to finish a floating endpoint. Press <kbd>Esc</kbd> to cancel a wire.</li>
+            <li>Press <kbd>L</kbd>, enter <code>VIN</code>, confirm it, and click the snapped position on the wire between <code>V1</code> and <code>R1</code>. Add <code>VOUT</code> on the wire between <code>R1</code> and <code>C1</code>. Net labels are case-sensitive and only equal names connect. Press <kbd>F</kbd> to fit the drawing.</li>
+            <li>The workspace tab is saved in this browser. To keep an explicit copy, open the tab-strip <strong>Export</strong> action and choose <strong>Schematic JSON</strong>. Click the tab-strip <strong>Import</strong> action and select that file to reopen it in a new tab. <strong>Paste schematic JSON from clipboard</strong> does the same from text.</li>
+            <li>Open <strong>Analysis</strong> in the right dock and choose <strong>Normal</strong>. Set <strong>Excitation</strong> to <code>V(V1)</code>. The editor uses that voltage source's two terminals and hides the <strong>Input +/−</strong> rows. Set <strong>Output +</strong> to <code>VOUT</code> and <strong>Output −</strong> to the ground net. Compute <strong>H(s)</strong>. Expand <strong>Frequency sweep</strong>; the default 100 Hz–100 MHz range and 512 logarithmically spaced points show the low-pass response. With 1 kΩ and 1 nF, the corner is about 159 kHz.</li>
+            <li>Switch to <strong>Netlist</strong>, choose <strong>SPICE</strong> or <strong>Spectre</strong>, check the generated RC instances and diagnostics, then <strong>Copy</strong> or <strong>Download</strong>. The editor generates the text in the browser; no circuit data is sent to a server.</li>
+          </ol>
+          <aside class="manual-note">
+            <strong>What the example should show.</strong> The symbolic result is approximately <code>1/(1 + sRC)</code>. The frequency chart should fall at high frequency, and a 1 kΩ / 1 nF pair gives a −3 dB corner near 159 kHz. If the result is empty, check that <code>VIN</code> and <code>VOUT</code> are attached to wires, <code>V(V1)</code> is selected as the excitation, and the output negative is the ground net. With an explicit source selected the input rows are hidden; if you instead use <strong>Test voltage (two nets)</strong>, check both input nets and the output negative.
+          </aside>
+        </section>
 
-    <section class="manual-section" id="en-interface">
-      <h2>Workspace and canvas</h2>
-      <p>The left panel contains Library, Properties and Layers. Document tabs, file actions and drawing tools are above the canvas. The status bar shows the current operation, and its <strong>Log</strong> button opens messages. The right panel contains Hierarchy, Analysis and Netlist.</p>
-      <p>Drag a panel divider to resize it. On narrow screens pull out the edge handles to reveal the panels. Scroll or pinch to zoom, and drag with the middle mouse button or use a touch drag to pan. Press <kbd>F</kbd> to fit. Presentation Mode hides drawing aids such as the grid and pin markers.</p>
-    </section>
+        <section class="manual-section" id="en-interface">
+          <h2>Workspace and canvas</h2>
+          <ul>
+            <li>The left panel has <strong>Library</strong>, <strong>Properties</strong>, and <strong>Layers</strong>. The document tab strip and drawing toolbar are above the canvas. The right dock switches among <strong>Hierarchy</strong>, <strong>Analysis</strong>, and <strong>Netlist</strong>.</li>
+            <li>The toolbar <strong>Help</strong> button opens this manual in a new tab. The top-left link in this page returns to the editor. Drag panel dividers to resize them; narrow screens use pull-out handles and drawers.</li>
+            <li>The status bar shows the current tool hint. Its <strong>Log</strong> button (or <kbd>Ctrl+Shift+L</kbd>) opens operation and error messages. <kbd>F</kbd> fits the circuit. Scroll or pinch to zoom; the middle mouse button or a touch drag pans.</li>
+            <li><strong>Presentation Mode</strong> hides canvas aids such as the grid and pin markers for a cleaner view. It is a display setting and does not change the circuit, analysis, or netlist.</li>
+          </ul>
+        </section>
 
-    <section class="manual-section" id="en-parts">
-      <h2>Parts, templates and shapes</h2>
-      <p>Press <kbd>I</kbd> to open Add Instance. Choose a library and a cell, then check the symbol and properties on the right. Set values such as resistance or MOS W/L before placing a part. For a template, choose each internal component in the right column to set its parameters. Click <strong>Place</strong> or press <kbd>Enter</kbd> after selecting a cell, then click the canvas. Press <kbd>Esc</kbd> to leave placement.</p>
-      <ul>
-        <li>Place a rectangle by its opposite corners and a triangle by its three vertices.</li>
-        <li>For a circle, click the center, then click again to set the previewed radius. Drag the four cardinal handles after placement to make an ellipse.</li>
-        <li>For a polygon, add vertices while the preview connects the candidate point to the previous and first vertices. Click the first point, press <kbd>Enter</kbd>, or use the Finish button to close it.</li>
-        <li>For a polyline, add vertices and finish with <kbd>Enter</kbd> or a double-click. For an arc, click its two ends and a third point on the curve. Both open shapes support independent arrow styles and sizes at each end.</li>
-      </ul>
-      <p>Set stroke and fill in the available shape properties. Shapes annotate the drawing, while pins and wires define its electrical connections.</p>
-    </section>
+        <section class="manual-section" id="en-parts">
+          <h2>Parts, templates, and properties</h2>
+          <p>Press <kbd>I</kbd> to open Add Instance. Browse a library or search, select a cell, review its symbol and editable fields, then use <strong>Place</strong> or <kbd>Enter</kbd> and click the canvas. Set values such as resistance or MOS W/L before placement when convenient. <kbd>Esc</kbd> exits placement. Existing objects are edited in <strong>Properties</strong>; values accept engineering suffixes such as <code>1k</code>, <code>2m</code>, and <code>1p</code>.</p>
+          <p>Some parts expose visibility settings. <strong>Short pin</strong> moves a device's electrical connection points closer to its body while retaining existing connections by adjusting nearby wire segments; it defaults to Off and is saved with the device. Hidden optional pins do not appear on the canvas and still have documented netlist defaults.</p>
+          <p><strong>Shapes</strong> are annotation objects, not electrical parts. Rectangle and triangle are placed by two opposite corners or three vertices. Circle uses a center and a second point for its radius, then supports independent axis handles. Polygon adds vertices and closes on the first point, <kbd>Enter</kbd>, or the Finish button. Polyline adds vertices and finishes with <kbd>Enter</kbd> or a double-click. Arc places two endpoints and a third point on the curve. Open shapes support independent start/end arrows; stroke, color, line style, fill, and size are edited in Properties.</p>
+          <p>Templates are placed from the Library like other entries. Their internal components can be inspected and edited before placement; copying a hierarchical symbol creates another instance of the same child sheet.</p>
+        </section>
 
-    <section class="manual-section" id="en-wires">
-      <h2>Wires, net labels and buses</h2>
-      <p>Use <kbd>W</kbd> for a wire or <kbd>Shift+W</kbd> for a wide wire. Start at a pin, an existing wire or a grid point. Use the snap marker and route preview to place bends. Click a pin or existing wire once to finish. To leave the endpoint floating, double-click it or press <kbd>Enter</kbd>. Press <kbd>Esc</kbd> to cancel.</p>
-      <p>Press <kbd>L</kbd>, enter a name, confirm it and place the label near a snapped wire or junction. Matching labels connect wires on the same sheet even when the wires are apart. Names are case-sensitive, so <code>OUT</code> and <code>out</code> are separate. Use <code>OUT&lt;7:0&gt;</code> for a bus and <code>OUT&lt;3&gt;</code> on a separate wire to use bit 3. Check the width and bit order when wiring a bus port. Dots identify electrical junctions, while hops show unconnected crossings.</p>
-    </section>
+        <section class="manual-section" id="en-wires">
+          <h2>Wires, net labels, and buses</h2>
+          <p>Press <kbd>W</kbd> for a signal wire or <kbd>Shift+W</kbd> for a wide wire. Start at a pin, an existing wire, or a grid point. Click blank grid points to add bends. Finish on a snapped pin or wire with one click, or end a floating wire with a double-click or <kbd>Enter</kbd>. The preview shows the snap point and route. Crossings without a dot are not electrical connections; the dot and the netlist determine the actual join.</p>
+          <p>Press <kbd>L</kbd>, enter a case-sensitive net name, confirm it, and place it where the snap marker meets a wire or junction. Equal labels on the same sheet connect electrically even when the wires are apart. Input both entry and placement can be canceled with <kbd>Esc</kbd>. Use <code>OUT&lt;7:0&gt;</code> for an 8-bit bus; use a separate wire labeled <code>OUT&lt;3&gt;</code> for one bit. Bus width and bit order matter in the netlist. Hops in Options only change how unconnected crossings are drawn.</p>
+          <p><strong>I</strong> (Add Instance) is for parts; <kbd>L</kbd> is a net label on a wire; <kbd>P</kbd> is a formal port placed inside a child sheet for hierarchy. Do not use <kbd>L</kbd> to create a sheet port, and do not use <kbd>P</kbd> as a free net label.</p>
+        </section>
 
-    <section class="manual-section" id="en-keys">
-      <h2>Selection and shortcuts</h2>
-      <p>Click an object or drag a box from blank canvas to select objects. With a selection, start a move or copy and click once to place it. With an empty selection, start the command, pick or box-select objects, then click the destination. Repeat until you press <kbd>Esc</kbd>.</p>
-      <table>
-        <thead><tr><th scope="col">Shortcut</th><th scope="col">Action</th></tr></thead>
-        <tbody>
-          <tr><td><kbd>Q</kbd></td><td>Open Properties for a single selected component. Confirmed field edits can be undone.</td></tr>
-          <tr><td><kbd>M</kbd> / <kbd>Shift+M</kbd></td><td>Move with connections / Move objects while leaving unselected wiring in place.</td></tr>
-          <tr><td><kbd>C</kbd></td><td>Copy. A copied subcircuit symbol refers to the same child sheet.</td></tr>
-          <tr><td><kbd>R</kbd></td><td>Rotate the selected part in place. With no selection, pick a part and click its destination.</td></tr>
-          <tr><td><kbd>Ctrl+R</kbd> / <kbd>Shift+R</kbd></td><td>Mirror X / Mirror Y.</td></tr>
-          <tr><td><kbd>Delete</kbd> / <kbd>Shift+Delete</kbd></td><td>Delete / Toggle temporary deletion for components or wires.</td></tr>
-          <tr><td><kbd>U</kbd> / <kbd>Shift+U</kbd></td><td>Undo / Redo. The usual <kbd>Ctrl/Cmd+Z</kbd> shortcuts also work.</td></tr>
-          <tr><td><kbd>O</kbd></td><td>Open Options.</td></tr>
-          <tr><td><kbd>F</kbd> / <kbd>Esc</kbd></td><td>Fit the drawing / Exit the tool or close a dialog.</td></tr>
-        </tbody>
-      </table>
-    </section>
+        <section class="manual-section" id="en-editing">
+          <h2>Selection, transforms, and shortcuts</h2>
+          <p>Click an object to select it, or drag a box from blank canvas to select a group. With a selection active, a move or copy command places it on the next click and finishes. With an empty selection, pick or box-select objects first, then click a destination; repeat until <kbd>Esc</kbd>. Delete removes objects from the circuit. Temporary Delete toggles components and wires out of and back into the active circuit without discarding them.</p>
+          <div class="manual-table-wrap">
+            <table>
+              <thead><tr><th scope="col">Shortcut</th><th scope="col">Action</th></tr></thead>
+              <tbody>
+                <tr><td><kbd>I</kbd></td><td>Open Add Instance and search for a part or shape.</td></tr>
+                <tr><td><kbd>W</kbd> / <kbd>Shift+W</kbd></td><td>Signal wire / wide wire.</td></tr>
+                <tr><td><kbd>L</kbd></td><td>Place a net label on a wire or junction.</td></tr>
+                <tr><td><kbd>P</kbd></td><td>Add a formal sheet port while working in a child sheet.</td></tr>
+                <tr><td><kbd>Shift+N</kbd></td><td>Create a text note, including optional TeX.</td></tr>
+                <tr><td><kbd>Q</kbd></td><td>Edit the selected single component in a Properties dialog.</td></tr>
+                <tr><td><kbd>M</kbd> / <kbd>Shift+M</kbd></td><td>Move while stretching attached wires / move objects only.</td></tr>
+                <tr><td><kbd>C</kbd></td><td>Copy the selection or begin a copy placement.</td></tr>
+                <tr><td><kbd>R</kbd></td><td>Rotate 90°. With an empty selection, pick a part and rotate it into place.</td></tr>
+                <tr><td><kbd>Ctrl+R</kbd> / <kbd>Shift+R</kbd></td><td>Mirror X / Mirror Y.</td></tr>
+                <tr><td><kbd>Delete</kbd> / <kbd>Shift+Delete</kbd></td><td>Delete / toggle temporary deletion for components and wires.</td></tr>
+                <tr><td><kbd>U</kbd> / <kbd>Shift+U</kbd></td><td>Undo / Redo. <kbd>Ctrl/Cmd+Z</kbd>, <kbd>Ctrl/Cmd+Shift+Z</kbd>, and <kbd>Ctrl/Cmd+Y</kbd> also work.</td></tr>
+                <tr><td><kbd>E</kbd> / <kbd>Ctrl+E</kbd></td><td>Pick a sheet instance to enter / return to its parent sheet.</td></tr>
+                <tr><td><kbd>O</kbd></td><td>Open Options.</td></tr>
+                <tr><td><kbd>F</kbd> / <kbd>Esc</kbd></td><td>Fit the drawing / cancel the current tool or close a dialog.</td></tr>
+                <tr><td>Arrow keys</td><td>Pan the canvas.</td></tr>
+                <tr><td><kbd>Ctrl+Shift+L</kbd></td><td>Open or close the operation log.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-    <section class="manual-section" id="en-notes">
-      <h2>Notes and TeX</h2>
-      <p>Press <kbd>Shift+N</kbd> to type a note and choose its text size and one of nine anchors. The default is the lower-left corner. <kbd>Shift+Enter</kbd> inserts a line break, and <kbd>Enter</kbd> confirms the draft. Place the note at its snap point. Moving and copying use the same anchor. Edit text, font, anchor, color and fill in Properties.</p>
-      <p>Mix Chinese, English and formulas in a note. For example, type <code>Cutoff 截止频率 \(f_c = \frac{1}{2\pi RC}\)</code>. Use <code>\(…\)</code> for inline math and <code>\[…\]</code> for a displayed formula. SVG and PNG keep the rendered formulas.</p>
-    </section>
+        <section class="manual-section" id="en-notes-layers">
+          <h2>Notes, layers, and visibility</h2>
+          <p>Press <kbd>Shift+N</kbd> to enter a note, choose its font size and one of nine anchors (lower-left by default), confirm with <kbd>Enter</kbd>, then place it at a snapped point. <kbd>Shift+Enter</kbd> inserts a line break. Use <code>\(…\)</code> for inline TeX and <code>\[…\]</code> for a displayed formula. Placed notes can be edited in Properties; SVG and PNG exports retain typeset formulas. MathJax loads locally when a formula is needed.</p>
+          <p>In <strong>Layers</strong>, add, rename, reorder, hide, or lock layers. Draw on the active layer, or use <strong>Properties → Layer</strong> to reassign selected objects. Expand a layer to see its objects and adjust their own visibility and within-layer order. Hiding changes display only and leaves connectivity, analysis, and netlist output intact. Temporary Delete is the command that temporarily excludes components or wires from the circuit. In the export dialog, <strong>Include hidden objects in images</strong> adds hidden layers and individually hidden objects to SVG/PNG output.</p>
+        </section>
 
-    <section class="manual-section" id="en-layers">
-      <h2>Layers and visibility</h2>
-      <p>In <strong>Layers</strong>, create, rename, reorder, hide or lock layers. Draw on the active layer, or reassign selected objects in <strong>Properties → Layer</strong>. Expand a layer to view its objects and adjust their visibility and order.</p>
-      <p>Hiding is a display setting and preserves connectivity and netlist output. Temporary Delete excludes components and wires from the active circuit until restored. Select <strong>Include hidden objects in images</strong> to include hidden content in SVG or PNG exports.</p>
-    </section>
+        <section class="manual-section" id="en-hierarchy">
+          <h2>Hierarchy and custom child sheets</h2>
+          <ol>
+            <li>Open <strong>Hierarchy</strong> in the right dock and create or rename a child sheet. Press <kbd>P</kbd> to open the port dialog. Enter a case-sensitive name, choose Supply, Ground, Input, Output, InOut, or Passive, and choose the side of the generated symbol. Place the port in the child sheet and wire it.</li>
+            <li>Return to the parent sheet. Place the generated symbol from <strong>Library → Hierarchy</strong> or the sheet's <strong>Place</strong> action, then wire its square terminals. The same child sheet can have multiple instances. Press <kbd>E</kbd> and click an instance to enter it; <kbd>Ctrl+E</kbd> returns to the parent.</li>
+            <li>The Hierarchy panel shows the current path, included cells, ports, and callers. The arrows in the pin list set netlist port order. Renaming a port updates the symbol and netlist while preserving its connection. Moving a port to another side or deleting it leaves existing parent wires in place; reconnect any loose ends manually.</li>
+          </ol>
+          <p>Port names support scalar names, bits such as <code>OUT&lt;3&gt;</code>, and ranges such as <code>OUT&lt;7:0&gt;</code>. Connect buses of matching width and order. Supply and Ground are port types; nets shared across sheets belong in <strong>Global nets</strong>. Export <strong>Project JSON</strong> to keep every sheet, port definition, and instance reference in one editable file; <strong>Schematic JSON</strong> saves only the current sheet.</p>
+        </section>
 
-    <section class="manual-section" id="en-hierarchy">
-      <h2>Hierarchy and child sheets</h2>
-      <ol>
-        <li>Choose <strong>New sheet</strong> in Hierarchy. Press <kbd>P</kbd>, enter a case-sensitive pin name, choose its type and select the side of the generated symbol. Place and wire each pin in the child sheet.</li>
-        <li>In the parent, place the generated symbol from <strong>Library → Hierarchy</strong> or the sheet's <strong>Place</strong> button. Wire its square terminals. Multiple symbols can call the same sheet.</li>
-        <li>Press <kbd>E</kbd> and pick a symbol to enter its sheet. Use <kbd>Ctrl+E</kbd> to return to its parent. The right panel shows the current path, included cells, pin list and callers.</li>
-      </ol>
-      <p>Reorder pins in <strong>Pin list</strong> to set netlist port order. Renaming a pin preserves its connection and updates the symbol and netlist. Moving a pin to another side or deleting it leaves parent wires in place, ready for manual reconnection. Supply and Ground are pin types. Configure shared nets with <strong>Global nets</strong>.</p>
-    </section>
+        <section class="manual-section" id="en-files">
+          <h2>Files, saving, and export</h2>
+          <ul>
+            <li>Document tabs are stored in this browser's localStorage under the current browser profile. They are not uploaded and are not available in another browser or after site data is cleared.</li>
+            <li>Use the tab-strip <strong>Import</strong> icon to choose a JSON file, or <strong>Paste schematic JSON from clipboard</strong> to paste text. Both open a new tab. The tab-strip copy action copies the active tab as JSON; a hierarchical project copies all its sheets.</li>
+            <li><strong>Export</strong> opens a dialog with <strong>Schematic JSON</strong>, <strong>Project JSON</strong>, <strong>SVG</strong>, and <strong>PNG</strong>. The image option <strong>Include hidden objects in images</strong> affects SVG/PNG only. A right-click selection menu can also copy the current selection as SVG or PNG.</li>
+            <li>Use <strong>Project JSON</strong> for any design with child sheets or ports. Use <strong>Schematic JSON</strong> for a single sheet or a portable single-sheet backup. Both can be imported back through the import control.</li>
+            <li>If the status bar reports a storage failure, use <strong>Retry save</strong>. If another window changed the same document, export the local version before reopening the stored version. A completed export is the reliable cross-device backup.</li>
+          </ul>
+        </section>
 
-    <section class="manual-section" id="en-analysis">
-      <h2>Analysis and netlists</h2>
-      <p>In <strong>Analysis</strong>, choose the positive and negative input and output nets, or pick them on the canvas. Compute the transfer function <code>H(s)</code> and the input and output impedances <code>Zin(s)</code> and <code>Zout(s)</code>. If no result appears, check the terminal selections, ground and diagnostics.</p>
-      <p>In <strong>Netlist</strong>, choose SPICE or Spectre and copy or download the result. Set the process in <strong>Options → Process</strong> and override a device model in that component's Properties. A custom process allows typed model names. Blank overrides use the process default.</p>
-      <p>Diagnostics stay available even when the editor generates a netlist with errors. Inspect model names, disconnected ports and parameter values before using that result. Clicking a locatable diagnostic selects its object. Netlist files can be opened in an external simulator.</p>
-    </section>
+        <section class="manual-section" id="en-analysis">
+          <h2>Analysis and netlists</h2>
+          <p>The <strong>Analysis</strong> panel has three modes. Pick the mode that matches the question; don't use a differential or loop measurement as a substitute for a normal single-ended transfer function.</p>
+          <div class="manual-table-wrap">
+            <table>
+              <thead><tr><th scope="col">Mode</th><th scope="col">Use it for</th><th scope="col">Main inputs and results</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Normal</strong></td><td>Single-ended transfer functions and input/output impedance.</td><td>Choose an independent source or a two-net test voltage; choose input/output nets or a current observation. Compute <strong>H(s)</strong>, <strong>Zin(s)</strong>, or <strong>Zout(s)</strong>.</td></tr>
+                <tr><td><strong>Differential</strong></td><td>Differential and common-mode gain, CMRR, and matched/mismatched devices.</td><td>Choose two output nets and two input nets, two voltage sources, or two current sources. Results show differential gain, common-mode gain, and CMRR.</td></tr>
+                <tr><td><strong>Loop</strong></td><td>Return ratio around a feedback loop.</td><td>Select a series current probe (or a differential current probe and its excitation mode). Compute <strong>T(s)</strong> using the <code>1 + T = 0</code> characteristic convention.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>In Normal mode, a branch current is positive from <code>p→n</code>; terminal current is positive into the transistor. In Differential mode, two voltage sources share their <code>n</code> reference and drive different inputs; two current sources share their <code>p</code> reference and inject into different inputs. The differential run drives the selected sides at +0.5 and −0.5, while the common-mode run drives both at +1. CMRR compares the differential-output gain for those two drives. The editor matches unspecified small-signal parameters on corresponding devices and reports detected mismatches.</p>
+          <p>For a Loop measurement, keep the probe in series with the feedback path. The surrounding circuit stays connected and independent AC drives are turned off. A differential current probe can select differential or common excitation; if modes couple, the result is a modal projection and the panel reports that condition.</p>
+          <p>Expand <strong>Small-signal models</strong> to set MOSFET or BJT values for the operating point you want. Leaving a field blank retains a symbolic parameter; entering a value such as <code>2m</code> or <code>1p</code> sets a numeric value. Giving corresponding devices the same symbol assumes matching. MOSFETs enable <code>gm</code> and <code>ro</code> by default; other contributions can be enabled individually. The settings are saved with the local workspace.</p>
+          <p>Expand <strong>Frequency sweep</strong> to set start and stop frequencies in Hz, the number of logarithmically spaced points (2–8192, default 512), and optional parameter assignments. Enter one <code>NAME=value</code> per line in SI units, for example <code>RL=10k</code> and <code>CL=1n</code>. Normal and Differential modes use the sweep range when computing their transfer functions; Loop mode requires <strong>Include sweep when computing T(s)</strong>. The result includes magnitude in dB, phase in degrees, and a frequency-response curve. Loop sweeps additionally list 0 dB crossings with phase margin, negative-real-axis crossings with gain margin, and diagnostics for missing parameters, zero transfer, or multiple crossings.</p>
+          <p>The analyzed result shows DC gain, poles and zeros when available, the expanded expression, and high-frequency behavior. <code>H(s)</code> and the impedance computations use the symbolic circuit. For an exact delay, leave <strong>Padé order</strong> off and use <strong>Frequency sweep</strong> to set the start frequency, stop frequency, and number of points. When the delay uses a symbolic parameter, enter its value in the sweep parameter area, for example <code>T=1n</code>. Compute <strong>H(s)</strong>, then read the exact magnitude and phase at the swept frequencies; a <code>T=1n</code> run from <code>250M</code> to <code>1G</code> with 2 points gives unit magnitude and −90° / −360° phase. Use a Padé approximation when a delay is inside a feedback or parallel network. Symbolic analysis reserves <code>E</code>, <code>e</code>, <code>pi</code>, <code>i</code>, <code>Infinity</code>, and <code>NaN</code>; rename a conflicting parameter, for example <code>E</code> to <code>E1</code>.</p>
+          <p>The <strong>Netlist</strong> panel generates one subcircuit for the sheet (or hierarchical definitions for a project), in SPICE or Spectre, with line numbers, copy, and download. Diagnostics are shown beside the text; errors and warnings do not prevent generation, copying, or downloading. Click a locatable diagnostic to select its object. Inspect floating pins, duplicate references, missing models/parameters, bus-width problems, and unsupported configurations before using the netlist.</p>
+          <p>For the RC example, the SPICE structural body is similar to the following. Labels, numeric versus symbolic values, and parameter lines follow the actual drawing and Properties settings.</p>
+          <pre><code>* analog-tools structural netlist
+.subckt schematic VIN VOUT GND
+  V1 VIN GND DC 1
+  R1 VIN VOUT 1k
+  C1 VOUT GND 1n
+.ends schematic</code></pre>
+          <p><strong>Options → Process</strong> chooses which process-specific model names are offered in a device's <strong>Properties → Device model</strong> list. Each process continues to use generic default model names such as <code>NMOS</code>, <code>PMOS</code>, <code>NPN</code>, <code>PNP</code>, <code>PDIODE</code>, or <code>NDIODE</code>; changing the process does not by itself replace those defaults with foundry models. To use a PDK model, explicitly select it on the device (or enter the external model name for the Custom process). When a device keeps a generic default model name, the export includes the editor's self-contained generic model definitions (for 5 V examples, not foundry silicon). When a foundry model from SKY130, GF180MCU, or IHP SG13G2 is selected, or a custom model name is entered, only the model name is exported; your testbench or PDK must supply that model. R/C/L default to native primitives and can also export an explicit model from Properties. The editor never searches a local PDK.</p>
+        </section>
 
-    <section class="manual-section" id="en-files">
-      <h2>Save, import and export</h2>
-      <p>Open tabs and drawings are stored in the current browser. Use <strong>Import</strong> for a JSON file or <strong>Paste schematic JSON</strong> for text from the clipboard. Both open a new tab. Export backups before moving to another device or clearing site storage.</p>
-      <ul>
-        <li><strong>Schematic JSON</strong> saves the current sheet. <strong>Project JSON</strong> saves all sheets, ports and hierarchy references.</li>
-        <li><strong>SVG</strong> keeps vector graphics and <strong>PNG</strong> produces a shareable raster image. Use the context menu to copy a selection. Both image formats retain typeset notes.</li>
-        <li>Use <strong>Retry save</strong> after a storage failure. If another window edited the same schematic, export your local version before reopening the stored one.</li>
-      </ul>
-    </section>
+        <section class="manual-section" id="en-devices">
+          <h2>Representative parts and limits</h2>
+          <h3>Operational amplifiers and OTAs</h3>
+          <ul>
+            <li><code>opAmp</code> and <code>diffAmp</code> show numeric gain in dB; entering a dB value stores the corresponding linear gain. A numeric inverting gain is labeled <strong>Gain (inverting)</strong>; symbolic gain is kept symbolic. <code>ota</code> and <code>diffOta</code> use their native gain units and ideal current output by default.</li>
+            <li>Leave optional model fields blank for the ideal model. Set either <strong>GBW</strong> or the dominant-pole frequency (<strong>Dominant pole</strong> mode), not both. The second pole is either a frequency or an R–C pair; the second-pole mode options are Off, frequency, and RC. Output capacitance can occupy the second-pole slot with output impedance. An amplifier supports at most two poles.</li>
+            <li><strong>Slew rate</strong> needs a dominant pole. <strong>Output swing headroom</strong> needs connected supply rails. Hidden <code>vdd/vss</code> default to VDD and ground in the export; show and wire them for explicit rails. Differential parts also use a VCM reference/control setting where applicable. The Analysis panel can override linear settings for a study.</li>
+          </ul>
+          <h3>ADC and DAC</h3>
+          <ul>
+            <li><strong>Bits</strong> is a positive integer from 1 to 32 (default 8). The converter's parallel bus pin displays an <code>D&lt;width-1:0&gt;</code> name that follows the setting. Attach a matching-width bus net label such as <code>DATA&lt;7:0&gt;</code> to the wire; use a separate wire with a bit label such as <code>DATA&lt;3&gt;</code> for one tap. The netlist expands the bus in written bit order and reports width mismatches.</li>
+            <li><strong>Reference low</strong> defaults to 0 and <strong>Reference high</strong> defaults to VDD. The high reference may be VDD; VDD is not accepted as the low reference. Numeric references must have high &gt; low; symbolic references are allowed.</li>
+            <li><strong>Clock</strong> can be Off, Rising, or Falling. A clock setting adds the bottom clock pin in the current symbol (ADC on the right, DAC on the left). <code>td</code>, <code>trise</code>, and <code>tfall</code> set timing behavior for the generated behavioral model.</li>
+            <li><code>vdd</code> and <code>vss</code> are hidden by default. The netlist then uses <code>VDD</code> and <code>0</code>. Enable their visibility in Properties when you need to wire explicit supply rails. The current symbol draws supply pins centered above and below the converter with a lead to the main frame; the converter itself is a two-terminal core plus optional clock and supply pins.</li>
+          </ul>
+          <h3>Other useful blocks</h3>
+          <p>An integrator's <strong>Leakage pole</strong> defaults to 0 Hz, giving the ideal <code>K/s</code> response with a pole at the origin. Set a finite leakage pole for DC or AC analysis that needs a DC path. Ideal integrator transient simulation needs explicit testbench state/startup conditions; a singular <code>.op</code> fallback voltage is not a valid operating point. Logic gates use <code>td</code> for 50% propagation delay and <code>trise</code>/<code>tfall</code> for 10–90% edges. A Slicer's <strong>Levels</strong> value is the number of decision thresholds, producing Levels+1 output levels; an input exactly at a threshold selects the higher level.</p>
+        </section>
 
-    <section class="manual-section" id="en-options">
-      <h2>Options</h2>
-      <p>Press <kbd>O</kbd> or use the gear to open Options. <strong>Language</strong> switches between English and Simplified Chinese. <strong>Color mode</strong> follows the system or uses Light or Dark. Both preferences stay in this browser.</p>
-      <p>Set a document's default text font for notes and labels, override it on individual objects in Properties, choose the process and symbol template, and choose Plain or Hop for unconnected wire crossings. <strong>Wire angle</strong> offers Orthogonal, 45 Degree and Free routing.</p>
-    </section>
+        <section class="manual-section" id="en-troubleshooting">
+          <h2>Troubleshooting</h2>
+          <div class="manual-table-wrap">
+            <table>
+              <thead><tr><th scope="col">Symptom</th><th scope="col">Likely cause and action</th></tr></thead>
+              <tbody>
+                <tr><td>Netlist says a pin is floating</td><td>A wire was not snapped to the pin, or a label sits on an isolated wire. Finish a wire directly on the pin; put a net label on the connected wire. A single-pin net is a warning, while a truly disconnected pin is an error.</td></tr>
+                <tr><td>A bus converter does not connect</td><td>The wire label width differs from Bits, or a bit tap is wrongly placed on the bus trunk. Use a matching-width label such as <code>DATA&lt;7:0&gt;</code>; put <code>DATA&lt;3&gt;</code> on its own tap wire and keep the written bit order.</td></tr>
+                <tr><td>A sweep asks for parameter values</td><td>Symbolic values remain in the result. Add one <code>NAME=value</code> assignment per line in SI units, using the exact names shown, or enter numeric values in the device's small-signal fields. The same symbol on corresponding devices means matching.</td></tr>
+                <tr><td>A model or parameter is missing</td><td>For foundry/custom names, choose the process to load the candidate list, then explicitly select or enter the model in the device's Properties. Changing the process alone keeps generic default names. For MOS, enter W and L (or accept the symbolic defaults where offered); for a diode enter W/L/M. A missing model is not automatically replaced by a guessed PDK model.</td></tr>
+                <tr><td>An old file will not import</td><td>This closed beta writes and validates the current format. Older wiring/connection data, including old amplifier supply-wire positions, may be rejected with an invalid connection/endpoint or <code>same grid position</code> message rather than migrated. Open a backup saved by the current version or rebuild the old circuit; do not edit the JSON by hand unless you are following the current codec. Export a fresh JSON copy after rebuilding.</td></tr>
+                <tr><td>Analysis returns no result or fails</td><td>Check the selected nets/source/probe, ground, parameter names, and panel diagnostics. A voltage source can short a differential current input; a loop probe must be in series and connected on both sides. Use <strong>Stop</strong> to cancel a calculation. A singular DC matrix for an ideal integrator is expected; add a leakage pole or suitable testbench conditions.</td></tr>
+                <tr><td>The workspace did not save</td><td>Use <strong>Retry save</strong>. Storage quota, private browsing, or a second window editing the same document can prevent the latest save. Export a JSON backup before clearing site data or switching devices.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-    <section class="manual-section" id="en-agent">
-      <h2>Local AI collaboration</h2>
-      <p>Choose <strong>AI → Hand off to AI → Copy text</strong> and give the prompt to a local Agent with terminal and process permissions. If the connector is not running, the prompt directs the Agent to download the versioned connector from this site, verify its published SHA-256, and start it directly with Node.js 22.13 or newer. No source checkout, <code>npm install</code>, or build is needed. A remote or isolated Agent cannot start a connector on your computer; in that case, run <code>npm run agent:connector</code> in the <a href="https://github.com/analog-life/GmKing-schematic-editor/tree/1.0.1-beta" target="_blank" rel="noopener">1.0.1-beta source</a> directory yourself. Permit local network access if your browser requests it. A pairing code works once within 15 minutes. A paired session lasts up to two hours.</p>
-      <p>A divider separates the AI dialog's status area. The text after <strong>Current status:</strong> follows manual editing, pairing, connection, suspension, and offline states. The local connector provides a structured snapshot and a revision number. Each accepted transaction creates an Undo entry. Manual edits advance the revision and stale AI submissions are rejected. The green indicator shows a connection and amber shows suspension or an offline connector. Use Suspend, Disconnect or Reclaim editing to control the session. Schematic data passes only between the page and Agent through the local connector and is not uploaded to the website server.</p>
-    </section>
-  </article>
+        <section class="manual-section" id="en-options">
+          <h2>Options and display preferences</h2>
+          <p>Press <kbd>O</kbd> or click the gear. <strong>Language</strong> switches English and Simplified Chinese. <strong>Color mode</strong> follows the system or stays Light or Dark. The top-bar controls in this manual write the same browser-local preferences and are local to this browser. <strong>Wire crossings</strong> uses Plain or Hop for unconnected crossings; real dots remain the electrical junction indication. <strong>Line ends and corners</strong> selects round or square strokes. <strong>Junction dot size</strong> offers Small, Medium, and Large. <strong>Wire angle</strong> offers Orthogonal, 45 Degree, and Free.</p>
+          <p><strong>Default text font</strong> applies to notes and net labels in the current document; select a note or label and use <strong>Properties → Font</strong> to override it or return to Document default. The font is saved in the schematic JSON and used for image export. <strong>Process</strong> selects the process-specific model list offered in <strong>Properties → Device model</strong>; every process keeps generic default model names until you explicitly choose or enter a model on the device. <strong>Symbol template</strong> is not a standalone Options field; symbol variants are selected in the part's Properties where available.</p>
+        </section>
+
+        <section class="manual-section" id="en-agent">
+          <h2>Local AI collaboration</h2>
+          <p>Choose <strong>AI → Hand off to AI → Copy text</strong> and give the prompt to a local Agent with terminal and process permissions. If the connector is not running, the prompt directs the Agent to download the versioned connector from this site, verify its published SHA-256, and start it directly with Node.js 22.13 or newer. No source checkout, <code>npm install</code>, or build is needed. A remote or isolated Agent cannot start a connector on your computer; in that case, run <code>npm run agent:connector</code> in the Schematic Editor source folder yourself. Permit local network access if the browser asks. A pairing code works once within 15 minutes. A paired session lasts up to two hours.</p>
+          <p>The dialog's <strong>Current status</strong> line follows manual editing, pairing, connection, suspension, and offline states. AI transactions use the latest project revision and enter the same Undo history. <strong>Suspend</strong> pauses AI access; <strong>Disconnect</strong> and <strong>Reclaim editing</strong> revoke the session. The connector listens only on this computer, and schematic data is not uploaded to the website server.</p>
+        </section>
+      </article>
 </main>
 
 <footer class="site-footer app-footer" lang="zh-CN">

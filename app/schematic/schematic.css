@@ -16,36 +16,6 @@ body.schematic-page {
 .schematic-page #app > .schematic-shell {
   flex: 1 1 0;
   height: auto;
-  --schematic-ink: var(--text);
-  --schematic-muted: var(--text-2);
-  --schematic-border: var(--border);
-  --schematic-soft-rule: var(--border);
-  --schematic-focus: var(--accent);
-  --schematic-ui-panel: var(--bg-elev);
-  --schematic-ui-input: var(--bg);
-  --schematic-ui-line: var(--border);
-  --schematic-ui-hover: var(--accent-soft);
-  --schematic-ui-active: var(--accent-soft);
-  --ink: var(--text);
-  --muted: var(--text-2);
-  --soft-rule: var(--border);
-  --viva-blue: var(--accent);
-  background: var(--bg);
-}
-
-:root[data-effective-theme="light"] .schematic-page .schematic-shell {
-  --schematic-paper: #fdfcf9;
-}
-
-:root[data-effective-theme="dark"] .schematic-page .schematic-shell {
-  --schematic-ui-selected: color-mix(in oklch, var(--accent) 22%, var(--bg-elev));
-}
-
-.schematic-page .schematic-shell > :is(.schematic-palette, .schematic-workspace, .right-dock),
-.schematic-page .schematic-workspace :is(.schematic-toolbar, .schematic-document-tabs),
-.schematic-page .schematic-shell :is(.property-editor, .schematic-statusbar, .schematic-instance-browser-dialog) {
-  background: var(--bg-elev);
-  border-color: var(--border);
 }
 
 /* The site's global margin reset also applies to native dialogs. */
@@ -62,28 +32,6 @@ body.schematic-page {
   position: fixed;
 }
 
-.schematic-page .schematic-shell :is(
-  .property-editor input:not([type="color"], [type="checkbox"]),
-  .property-editor select, .property-editor textarea, .browser-search,
-  .schematic-dialog :is(select, textarea, input:not([type="color"], [type="checkbox"]))
-) {
-  background: var(--bg);
-  border-color: var(--border);
-  color: var(--text);
-}
-
-.schematic-page .schematic-shell .schematic-toolbar :is(button, .schematic-toolbar-help) {
-  border-color: var(--border);
-  border-radius: 7px;
-  background: var(--bg-elev);
-  color: var(--text);
-}
-
-.schematic-page .schematic-shell .schematic-toolbar :is(button, .schematic-toolbar-help):is(:hover, .is-active) {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-
 .schematic-site-heading {
   display: flex;
   flex: none;
@@ -95,7 +43,7 @@ body.schematic-page {
   min-height: 40px;
   padding: 6px 8px;
   border-bottom: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--bg-elev);
 }
 
 .schematic-site-heading .back {
@@ -112,11 +60,9 @@ body.schematic-page {
   white-space: nowrap;
 }
 
-.schematic-page.app-page .app-footer {
-  padding-block: 6px calc(6px + env(safe-area-inset-bottom));
-}
-
 @media (max-width: 560px) {
   .schematic-page #app > .schematic-shell { padding: 5px; }
-  .schematic-page.app-page .app-footer .wrap { gap: 2px 10px; }
 }
+
+:root[data-schematic-language="en"] .tool-info [lang="zh-CN"],
+:root:not([data-schematic-language="en"]) .tool-info [lang="en"] { display: none; }

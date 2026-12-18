@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="./assets/css/sitemap-xml.css"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://www.analog-life.com/tools/</loc>
+  </url>
+  <url>
+    <loc>https://www.analog-life.com/tools/s-parameter-viewer/</loc>
+  </url>
+  <url>
+    <loc>https://www.analog-life.com/tools/s-parameter-viewer/manual.html</loc>
+  </url>
+  <url>
+    <loc>https://www.analog-life.com/tools/schematic/</loc>
+  </url>
+  <url>
+    <loc>https://www.analog-life.com/tools/schematic/manual.html</loc>
+  </url>
+  <url>
+    <loc>https://www.analog-life.com/tools/wavedrom/</loc>
+  </url>
+  <url>
+    <loc>https://www.analog-life.com/tools/wavedrom/manual.html</loc>
+  </url>
+</urlset>

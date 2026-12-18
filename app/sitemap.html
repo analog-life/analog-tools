@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, follow">
+<title>站点地图 · Analog Tools</title>
+<script>
+try {
+  const theme = localStorage.getItem("at-theme");
+  if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+} catch {}
+</script>
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml" data-site-favicon>
+<link rel="stylesheet" href="./assets/css/style.css">
+<link rel="stylesheet" href="./assets/css/sitemap.css">
+<script src="./assets/js/favicon.js" defer></script>
+<script src="./assets/js/theme.js" defer></script>
+<script src="./assets/js/sitemap.js" defer></script>
+</head>
+<body class="sitemap-page">
+<header class="site-header app-header">
+  <div class="wrap header-inner sitemap-wrap">
+    <a class="back" href="./">← 返回工具列表</a>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="切换深色模式">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 2.5v2.5m0 14v2.5M2.5 12h2.5m14 0h2.5M5.3 5.3l1.8 1.8m9.8 9.8 1.8 1.8m0-13.4-1.8 1.8m-9.8 9.8-1.8 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+</header>
+<main class="wrap sitemap-wrap sitemap-main">
+  <div class="sitemap-heading">
+    <div>
+      <h1>站点地图</h1>
+      <p>浏览 Analog Tools 的工具与使用手册。</p>
+    </div>
+    <a class="btn" href="./sitemap.xml">查看 XML</a>
+  </div>
+  <section class="sitemap-directory" aria-label="网站页面">
+    <div class="sitemap-columns" aria-hidden="true">
+      <span>序号</span><span>页面</span><span>地址</span>
+    </div>
+    <ol class="sitemap-list" id="sitemap-list"></ol>
+    <p class="sitemap-status" id="sitemap-status" role="status" hidden>正在读取站点地图…</p>
+    <noscript><p class="sitemap-status">可直接打开上方的 XML 查看全部地址。</p></noscript>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap sitemap-wrap">
+    <p>© 2026 Analog Life</p>
+    <p class="beian">
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">鲁ICP备2022011627号-1</a>
+      <span class="beian-sep">·</span>
+      <a href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=61010302000906" target="_blank" rel="noopener">陕公网安备61010302000906号</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>
