@@ -25,7 +25,8 @@
   } catch (e) { /* 忽略 */ }
 })();
 </script>
-<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" data-site-favicon>
+<script src="../assets/js/favicon.js" defer></script>
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="stylesheet" href="./wavedrom.css">
 </head>
@@ -66,52 +67,107 @@
 
 <main class="wrap wd-main">
   <div class="wd-toolbar">
-    <label for="wd-example" class="sr-only" data-i18n="exampleLabel">示例</label>
-    <select id="wd-example"></select>
+    <div class="wd-toolbar-group">
+      <label for="wd-example" class="sr-only" data-i18n="exampleLabel">示例</label>
+      <select id="wd-example"></select>
+    </div>
+    <div class="wd-toolbar-group">
+      <label class="wd-theme-label" for="wd-diagram-theme" data-i18n="diagramThemeLabel">时序图主题</label>
+      <select id="wd-diagram-theme" aria-describedby="wd-theme-note">
+        <option value="official" data-i18n="themeOfficial">官方主题</option>
+        <option value="a" data-i18n="themeA" selected>A · 极简科技</option>
+        <option value="b" data-i18n="themeB">B · 学术工程</option>
+        <option value="c" data-i18n="themeC">C · 逻辑分析仪</option>
+        <option value="d" data-i18n="themeD">D · 实色扁平</option>
+      </select>
+      <span id="wd-theme-note" class="sr-only" data-i18n="diagramThemeNote">主题偏好仅存于本浏览器。</span>
+    </div>
     <span class="spacer"></span>
-    <button id="wd-export-svg" class="btn" type="button" data-i18n="exportSvg">导出 SVG</button>
-    <button id="wd-export-png" class="btn" type="button" data-i18n="exportPng">导出 PNG</button>
+    <div class="wd-toolbar-group wd-toolbar-actions">
+      <button id="wd-agent-toggle" class="btn wd-agent-toggle" type="button"
+              aria-haspopup="dialog" aria-controls="wd-agent-dialog" aria-expanded="false"
+              data-agent-state="off" data-i18n="agentConnect">Agent 连接</button>
+      <button id="wd-export-svg" class="btn" type="button" disabled data-i18n="exportSvg">导出 SVG</button>
+      <button id="wd-export-png" class="btn" type="button" disabled data-i18n="exportPng">导出 PNG</button>
+    </div>
   </div>
 
   <div class="wd-grid">
-    <div class="wd-pane">
+    <div class="wd-pane wd-pane-code" id="wd-code-pane">
       <div class="wd-pane-head"><span data-i18n="editorLabel">代码（WaveJSON）</span></div>
       <textarea id="wd-editor" spellcheck="false" aria-label="WaveJSON"></textarea>
       <div id="wd-error" class="wd-error" role="alert"></div>
     </div>
-    <div class="wd-pane">
+    <div class="wd-splitter" id="wd-splitter" role="separator"
+         aria-orientation="horizontal" aria-label="调整代码区与预览区高度"
+         aria-controls="wd-code-pane wd-preview-pane" tabindex="0"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"
+         data-i18n-aria-label="splitterLabel">
+      <span class="wd-splitter-grip" aria-hidden="true"></span>
+    </div>
+    <div class="wd-pane wd-pane-preview" id="wd-preview-pane">
       <div class="wd-pane-head"><span data-i18n="previewLabel">预览</span></div>
       <div class="wd-preview">
         <div id="WaveDrom_Display_0"></div>
       </div>
     </div>
   </div>
+  <div class="wd-status" role="status" id="wd-status"></div>
 </main>
 
-<footer class="site-footer app-footer">
-  <div class="wrap">
-    <p class="footer-credit">
-      <span data-i18n="creditPrefix">基于开源项目</span>
+<footer class="tool-info">
+  <div>
+    <span class="tool-credit"><span data-i18n="creditPrefix">基于开源项目</span>
       <a href="https://github.com/wavedrom/wavedrom" target="_blank" rel="noopener">WaveDrom</a>
-      <span data-i18n="creditSuffix">构建（MIT 许可）· 原作者 Aliaksei Chapyzhenka</span>
-    </p>
-    <p class="footer-meta">
-      <span>© 2026 Analog Life</span>
-      <span class="beian-sep">·</span>
-      <span class="beian">
-        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">鲁ICP备2022011627号-1</a>
-        <span class="beian-sep">·</span>
-        <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=61010302000906" target="_blank" rel="noopener">陕公网安备61010302000906号</a>
-      </span>
-    </p>
+      <span data-i18n="creditSuffix">构建（MIT 许可）· 原作者 Aliaksei Chapyzhenka</span></span>
+    <span class="tool-privacy"><span data-i18n="privacy">时序图仅在本地处理，不会上传。</span></span>
   </div>
 </footer>
+
+<dialog id="wd-agent-dialog" class="wd-agent-dialog" aria-labelledby="wd-agent-title"
+        aria-describedby="wd-agent-detail wd-agent-capabilities" data-agent-state="off">
+  <div class="wd-agent-head">
+    <div>
+      <h2 id="wd-agent-title" data-i18n="agentTitle">Agent 连接</h2>
+      <p class="wd-agent-subtitle" data-i18n="agentSubtitle">本机 Agent · 当前标签页 WaveJSON 与图片</p>
+    </div>
+    <button id="wd-agent-close" class="wd-agent-close" type="button"
+            aria-label="关闭" data-i18n-aria-label="agentClose">×</button>
+  </div>
+  <div class="wd-agent-status-wrap" role="status" aria-live="polite">
+    <span class="wd-agent-state-dot" aria-hidden="true"></span>
+    <span id="wd-agent-state" data-i18n="agentStateOff">未连接</span>
+  </div>
+  <p id="wd-agent-detail" class="wd-agent-detail"></p>
+  <p id="wd-agent-capabilities" class="wd-agent-capabilities" role="note"
+     data-i18n="agentCapabilities">本次会话允许 Agent 读取并替换当前标签页的 WaveJSON，并获取该标签页生成的 SVG/PNG 图片。</p>
+  <div class="wd-agent-instructions">
+    <p data-i18n="agentHowTo">本机连接器由用户或本机 Agent 显式启动。将提示词交给 Agent 后，它可按提示词中的地址下载连接器、核对 SHA-256 并运行；校验不一致时不要运行。</p>
+    <pre class="wd-agent-command"><code id="wd-agent-command">node connector.mjs --port 43766</code></pre>
+    <p data-i18n="agentPermission">连接器只监听 127.0.0.1。浏览器询问是否允许访问本地网络时，请选择允许；拒绝后编辑器仍可正常使用。</p>
+  </div>
+  <div class="wd-agent-actions">
+    <button id="wd-agent-start" class="btn wd-agent-primary" type="button" data-i18n="agentStart">开始连接</button>
+    <button id="wd-agent-copy" class="btn" type="button" data-i18n="agentCopyPrompt" disabled>复制接入提示词</button>
+    <button id="wd-agent-disconnect" class="btn" type="button" data-i18n="agentDisconnect" disabled>断开</button>
+  </div>
+  <p id="wd-agent-copy-status" class="wd-agent-copy-status" aria-live="polite"></p>
+  <div class="wd-agent-prompt-wrap" id="wd-agent-prompt-wrap" hidden>
+    <label class="sr-only" for="wd-agent-prompt" data-i18n="agentPromptLabel">接入提示词</label>
+    <textarea id="wd-agent-prompt" class="wd-agent-prompt" readonly spellcheck="false"></textarea>
+  </div>
+</dialog>
+<script src="../assets/js/tool-footer.js"></script>
 
 <script src="../assets/js/theme.js" defer></script>
 <script src="./vendor/wavedrom.unpkg.min.js"></script>
 <script src="./vendor/skins/default.js"></script>
 <script src="./vendor/skins/narrow.js"></script>
 <script src="./i18n.js"></script>
+<script src="./layout.js"></script>
+<script src="./themes.js"></script>
+<script src="./skin-factory.js"></script>
 <script src="./wavedrom.js"></script>
+<script src="./agent/bridge.js"></script>
 </body>
 </html>

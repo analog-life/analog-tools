@@ -27,6 +27,10 @@
       var entry = dict[el.getAttribute("data-i18n")];
       if (entry && entry[lang] != null) el.textContent = entry[lang];
     });
+    document.querySelectorAll("[data-i18n-aria-label]").forEach(function (el) {
+      var entry = dict[el.getAttribute("data-i18n-aria-label")];
+      if (entry && entry[lang] != null) el.setAttribute("aria-label", entry[lang]);
+    });
     var btn = document.getElementById("lang-toggle");
     if (btn) {
       var value = document.getElementById("lang-value");
